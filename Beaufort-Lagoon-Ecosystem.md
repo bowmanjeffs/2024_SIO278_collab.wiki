@@ -1,9 +1,9 @@
 # Beaufort Lagoon Ecosystem's workflow
 
-# #data frames were taken
+## data frames were taken
 
 Packages you will be using (may need to download first)
-# #housekeeping code and calling things in
+## housekeeping code and calling things in
 library(readr)
 library(tidyverse)
 library(ggplot2)
