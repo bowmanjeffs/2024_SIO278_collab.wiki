@@ -29,7 +29,6 @@ Packages: library(dplyr) library(tidyr) library(vegan) library(ggplot2)
 
 1. read in data **(final csv)**
 
-
 2. Find any extreme outliers found in the environmental parameters 
 
 3. Use histograms to visualize the data via forloop
@@ -44,7 +43,7 @@ Can also visualize specific Histograms with axis labels individually using _hist
 
 1. Create new object with only the numeric ASV data from environmental data table
 
-2. Remove NA ASV values 
+2. Remove _NA_ ASV values 
 
 3. Remove ASVs with less than 10 reads across all samples
 
