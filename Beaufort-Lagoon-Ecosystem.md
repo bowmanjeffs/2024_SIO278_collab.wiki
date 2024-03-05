@@ -1,10 +1,26 @@
 # Beaufort Lagoon Ecosystem's workflow
 
+This Random Forest Model is based on data from the 2019 Kellogg et. al paper [Strong Seasonality in Arctic Estuarine Microbial Food Webs](https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2019.02628/full)
+
+First we pulled ASVs from ___ and metadata from ____
+
 
 [ASVs](https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_ASVs.csv.gz) file called "BLE_ASVs.csv.gz"
-
+We then had to manually edit Metadata files to match ASVs:
 [Metadata](https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/FINAL_METADATA.csv) file called "FINAL_METADATA"
 
+
+
+Then in R we imported the metadata ASVs. We had to shift the metadata sheet down one row and to the right one column so that it aligned with the ASV file. We then merged the two files together using the merge command.
+
+To validate the merge we made histograms, ran a metaMDS to get statistical results, and an NMDS to visualise metaMDS results
+
+Histograms:
+
+metaMDS:
+
+NMDS:
+![h](BLE/BLE_images/NMDS.png)
 
 ## housekeeping code and calling things in
 #Packages you will be using (may need to download first)
