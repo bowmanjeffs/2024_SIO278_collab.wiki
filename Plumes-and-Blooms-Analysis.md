@@ -1,123 +1,61 @@
-Analysis of 18s Plumes and Blooms data from years 2011-2014
+**Model Analysis of 18s Plumes and Blooms data from years 2011-2014**
 
-# PNB: downloading and merging PnB 18s and environmental data from 2011-2014
- 
-library(tidyverse)
-library(dplyr)
+# Downloading the PnB 18s and environmental data from 2011-2014
+The **EDI Data Portal** contains the three files we downloaded for this project which can be accessed through the following links:
+
+SCB Marine Biodiversity Observation Network, D. Catlett, D. Siegel, P. Matson, E. Wear, C. Carlson, T. Lankiewicz, and D. Iglesias-Rodriguez. 2022. Plumes and Blooms: Microbial eukaryote diversity and composition ver 1. Environmental Data Initiative. https://doi.org/10.6073/pasta/bbe75db57c4ce7f7842e22923ae6badf.
+
+SCB Marine Biodiversity Observation Network, D. Catlett, D. Siegel, N. Guillocheau, and L. Kui. 2023. Plumes and Blooms: phytoplankton pigment concentration ver 3. Environmental Data Initiative. https://doi.org/10.6073/pasta/c6bbdf72bee131d00ad1bd24f5f74c87.
+
+Southern California Bight MBON, D. Catlett, D. Siegel, and N. Guillocheau. 2022. Plumes and Blooms: Curated oceanographic and phytoplankton pigment observations ver 3. Environmental Data Initiative. https://doi.org/10.6073/pasta/29d4ef7976c19d6958e618d1548dcd72
+
+# Load in the data 
+Packages: library(tidyverse) library(dplyr)
+
+Use Files titled: PnB_18sV9_protist_sequence_counts.csv, Catlett_PnB_composite_discrete_sample_2020.csv, and PnB_18sV9_protist_taxonomy_trophicMode.csv
 
 # Pivoting ASV data to match Environmental data labels 
-#observations by row(samples) and asv (columns) and environmental data 
-
-#loading in the data
-
-P2B_ra <- read.csv('PnB_18sV9_protist_sequence_counts.csv')
-env_data <- read.csv('Catlett_PnB_composite_discrete_sample_2020.csv')
-tax_data <- read.csv('PnB_18sV9_protist_taxonomy_trophicMode.csv')
-
-
-#making sample ID that matches env data to P2B_ra (relative abundance of each ASV)
+1. Make sample ID that matches environmental data to relative abundance of each ASV
   
-env_data$date <- sub("^", "PB", env_data$date)
-env_data$station <- sub("^", "St", env_data$station)
-env_data$depth <- paste(env_data$depth, "m", sep="")
-env_data$cruise<-paste(env_data$date,env_data$station, env_data$depth, sep="") 
-colnames(env_data)[1] <- c("sample_id")
- 
-#pivoting the P2B data table so sample ID is matched with ASV relative abundance and ASV is the column title
- 
-P2B_ra_pivot <- P2B_ra%>%
-pivot_wider(names_from='ASV', values_from = 'rel_seq_abundance')
+2. Pivot the P2B data table so sample ID is matched with ASV relative abundance and ASV is the column title
 
-#combine reformatted data into final table
-seq_env_comb <-right_join(env_data, P2B_ra_pivot, by=c('sample_id'))
+3. Combine reformatted data into final table
 
-  seq_env_comb$depth <- gsub("m","",as.character(seq_env_comb$depth))
-  seq_env_comb$station <- gsub("St", "",as.character(seq_env_comb$station))
-  seq_env_comb$date<- gsub("PB", "", as.character(seq_env_comb$date))
-
-# Convert final table into csv
-
-write.csv(seq_env_comb, file = "PnB_ASV_RA_Env_Final.csv")
-
+4. Convert final table into **final csv**
 
 # Review and Quality Control of Environmental and ASV Data 
 
-library(dplyr)
-library(tidyr)
-library(vegan)
-library(ggplot2)
+Packages: library(dplyr) library(tidyr) library(vegan) library(ggplot2)
 
-#Quality Control of data
-#Are there any extreme outliers found in the environmental parameters? 
+1. read in data **(final csv)**
 
-#Use histograms to visualize the data:
 
-#read in data
-seq_env_comb<-read.csv("PnB_ASV_RA_Env_Final.csv")
+2. Find any extreme outliers found in the environmental parameters 
 
-#forloop, to examine histograms of environmental data 
+3. Use histograms to visualize the data via forloop
 
-for(i in 5:55){
-  env_data<-seq_env_comb[i]
-  hist(env_data[,], main=paste("Histogram of", colnames(env_data)), xlab="Value")
-  box(lty = "solid")
-}
+4. Remove only zero values
 
-#Remove GYRO (only zero values)
+5. Download the final dataframe without NA or zero value samples 
 
-seq_env_comb<-subset(seq_env_comb, select= -c(Gyro))
-
-#Downloading the final organized dataframe
-
-write.csv(seq_env_comb, file = "PnB_ASV_RA_Env_Final_QC.csv")
-
-#Other way to visualize specific Histograms with axis labels
-
-#Salinity 
-hist(seq_env_comb$btl_sal, xlab="Salinity", main="Histogram of Salinity")
-#Temperature
-hist(seq_env_comb$btl_temp, xlab="Temperature (C)", main="Histogram of Temp (C)")
-#Phosphate
-hist(seq_env_comb$PO4, xlab="[PO4]", main="Histogram of PO4")
-#Silica
-hist(seq_env_comb$SiO2, xlab="[SiO2]", main="Histogram of Silicon Dioxide")
-#Nitrite 
-hist(seq_env_comb$NO2, xlab="Nitrite NO2", main="Histogram of Nitrite")
-#NO3NO2
-hist(seq_env_comb$NO3NO2, xlab="NO3NO2", main="Histogram of NO3NO2")
-#POC
-hist(seq_env_comb$POC, xlab="POC", main="Histogram of POC")
-#PON
-hist(seq_env_comb$PON, xlab="PON", main="Histogram of PON")
-
+Can also visualize specific Histograms with axis labels individually using _hist_ command
 
 # Ordination
 
-#ASVs
+1. Create new object with only the numeric ASV data from environmental data table
 
-pnb_ASV <- seq_env_comb[,c(60:ncol(seq_env_comb)-1)] # keep only the numeric ASV data
+2. Remove NA ASV values 
 
-#Remove NA values 
-pnb_ASV <- na.omit(pnb_ASV)
+3. Remove ASVs with less than 10 reads across all samples
 
-#pnb_ASV <- pnb_ASV[which(rowSums(pnb_ASV) > 4000),]
-#pnb_ASV <- pnb_ASV[,which(colSums(pnb_ASV) > 10)] # remove ASVs with less than 10 reads across all samples
+4. Use bray curtis index to plot stressplot 
 
-asv.mat <- as.matrix(pnb_ASV) #convert to matrix form
+5. Use the scores function from vegan to extract the site scores and convert to a data frame
 
-
-NMS <- metaMDS(asv.mat, distance = "bray", k = 3)
-#goodness(NMS)
-stressplot(NMS)# Plot stressplot
-
-asv.nmds <- as.data.frame(NMS$points)  #Using the scores function from vegan to extract the site scores and convert to a data.frame
-#asv.nmds <- cbind(asv.nmds, na.omit(pnb_ASV))
-
-#Plot ordination 
-ggplot(data = asv.nmds) +
-  geom_point(aes(x = MDS1, y = MDS2)) +
-  theme_bw()
+6. Display plot ordination 
 
 
-  
+
+
+
   
