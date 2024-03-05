@@ -13,8 +13,11 @@
 >library(tidyverse)
 
 >library(ggplot2)
+
 >library(readxl)
+
 >library(lubridate)
+
 >library(vegan)
 
 
@@ -57,6 +60,7 @@
 ## Validating Data
 
 **# Checking with histograms**
+
 #Read the column of interest in MergedData2 from cell 4-23 and made histograms of numeric data using a loop and ignoring categorical data
 >DataToCheck <- c("Temp(degC)", "Salinity", "DO(%)", "DO(mg/L)", "pH", "Chl(ug/L)")
 >DataToCheck2 <- colnames(MergedData2)[4:23]
