@@ -113,7 +113,7 @@ stressplot(NMS)# Plot stressplot
 asv.nmds <- as.data.frame(NMS$points)  #Using the scores function from vegan to extract the site scores and convert to a data.frame
 #asv.nmds <- cbind(asv.nmds, na.omit(pnb_ASV))
 
-# Plot ordination 
+#Plot ordination 
 ggplot(data = asv.nmds) +
   geom_point(aes(x = MDS1, y = MDS2)) +
   theme_bw()
