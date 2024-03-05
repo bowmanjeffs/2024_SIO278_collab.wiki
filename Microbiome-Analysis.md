@@ -23,14 +23,7 @@ Packages used to read in data:
 
 ## Data Quality control
 
-Packages used:
-1. dplyr
-2. ggplot2
-3. tidyverse
-4. lubridate
-5. plotly
-6. patchwork
-
+Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork
 
 1. Remove NAs and NANs.
 2. The variables in the metadata were classified incorrectly, where numeric data was classified as character data.  All relevant variables and factors were re-formatted to reflect correct classification for downstream visualization and modeling. 
