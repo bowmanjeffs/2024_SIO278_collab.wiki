@@ -10,8 +10,7 @@ The RF model created utilized data from the following study:
     2. Metadata
 
 ## Read in data
-Packages used to read in data:
-1. readxl
+Packages used to read in data: readxl, tidyverse
 
 
 ## Merge ASV abundance table with metadata
