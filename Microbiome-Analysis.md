@@ -52,19 +52,9 @@ Additional packages used:  Boruta, ranger, caret, e1071, randomForest.
 1. Set up data for modeling: We used Boruta to determine which ASV predictors as only the ASVs that Boruta has determined to be decent predictors
 2. Split the data into training:validation, 70:30 
 3. Train null model (line 79)
-
-
-### Plot actual vs predicted values with training and validation data: 
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3b27817f-8737-45fe-9cd6-ea39ffcb34ee)
-Training data
-
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/e198d95c-20df-4c25-b808-d049dfdb7e0c)
-Validation data
-
-3. Predict validation data (line 90): Assessing the model on validation data
-
-4. Establish performance metrics 
-5. Hypertune (this doesn't change the model that much, but it's standard practice)
+4. Predict validation data (line 90): Assessing the model on validation data
+5. Establish performance metrics 
+6. Hypertune (this doesn't change the model that much, but it's standard practice)
     1. Write a for loop to capture R^2 and mean squared error values for the model.
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
