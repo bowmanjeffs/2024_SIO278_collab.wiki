@@ -52,7 +52,7 @@ patchwork
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
 
-Potential Parameters to consider:
+### Potential Parameters to consider:
       1. Number of trees --> feel it out with 100, 200...upto 500.
       2. Number of edges
       3. mtry --> how many times to try each
