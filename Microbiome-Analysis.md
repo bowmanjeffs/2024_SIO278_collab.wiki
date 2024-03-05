@@ -4,16 +4,16 @@ The RF model created utilized data from the following study:
 ### Baxter, N. T., Schmidt, A. W., Venkataraman, A., Kim, K. S., Waldron, C., & Schmidt, T. M. (2019). Dynamics of Human Gut Microbiota and Short-Chain Fatty Acids in Response to Dietary Interventions with Three Fermentable Fibers. mBio, 10(1), e02566-18. [https://doi.org/10.1128/mBio.02566-18](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6355990/)
 
 ## Download the data
-1. Download the SRA tool kit 
-2. Download the data
+1. To download the data, you will need the SRA tool kit 
+2. Download the data from NCBI
+      -Two separate files were downloaded from NCBI (Line 1):
+           1. Abundance table of 16S rRNA amplicon sequencing data 
+           2. Metadata
 
 ## Read in data
 Packages used to read in data:
 1. readxl
 
-Two separate files were downloaded from NCBI (Line 1):
-1. Abundance table of 16S rRNA amplicon sequencing data 
-2. Metadata
 
 ## Merge ASV abundance table with metadata
 
