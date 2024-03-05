@@ -1,14 +1,17 @@
 **Welcome to the 2024_SIO278_collab wiki!**
 
 The RF model created utilized data from the following study:
-### Baxter, N. T., Schmidt, A. W., Venkataraman, A., Kim, K. S., Waldron, C., & Schmidt, T. M. (2019). Dynamics of Human Gut Microbiota and Short-Chain Fatty Acids in Response to Dietary Interventions with Three Fermentable Fibers. mBio, 10(1), e02566-18. https://doi.org/10.1128/mBio.02566-18
+### Baxter, N. T., Schmidt, A. W., Venkataraman, A., Kim, K. S., Waldron, C., & Schmidt, T. M. (2019). Dynamics of Human Gut Microbiota and Short-Chain Fatty Acids in Response to Dietary Interventions with Three Fermentable Fibers. mBio, 10(1), e02566-18. [https://doi.org/10.1128/mBio.02566-18](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6355990/)
+
+
+## Read in data
+Packages used to read in data:
+1. readxl
 
 There were two separate files:
 1. Abundance table of 16S rRNA amplicon sequencing data 
 2. Metadata
 
-
-## The data was read in with readxl package.
 The ASV file was transposed so that sample names (or "Run") were the rows and the ASVs were the columns.
 The meta data was read in and did not require transposing.  
 However, there were a number of NAs that needed to be removed.
