@@ -3,113 +3,63 @@
 The RF model created utilized data from the following study:
 ### Baxter, N. T., Schmidt, A. W., Venkataraman, A., Kim, K. S., Waldron, C., & Schmidt, T. M. (2019). Dynamics of Human Gut Microbiota and Short-Chain Fatty Acids in Response to Dietary Interventions with Three Fermentable Fibers. mBio, 10(1), e02566-18. [https://doi.org/10.1128/mBio.02566-18](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6355990/)
 
+## Download the data
+1. Download the SRA tool kit 
+2. Download the data
 
 ## Read in data
 Packages used to read in data:
 1. readxl
 
-There were two separate files:
+Two separate files were downloaded from NCBI (Line 1):
 1. Abundance table of 16S rRNA amplicon sequencing data 
 2. Metadata
 
-The ASV file was transposed so that sample names (or "Run") were the rows and the ASVs were the columns.
-The meta data was read in and did not require transposing.  
-However, there were a number of NAs that needed to be removed.
-A column was created containing the samples names, which we named "Run" in the both dataframes to merge the files by the sample names ("Run") into one dataframe (see line . 
+## Merge ASV abundance table with metadata
+
+1. The ASV file was transposed so that sample names (or "Run") were the rows and the ASVs were the columns.
+2. The meta data did not require transposing.  
+3. A column was created containing the samples names, which we named "Run" in the both dataframes to merge the files by the sample names ("Run") into one dataframe (see line  
 
 
-install.packages("readxl")
-library(readxl)
-meta<-read_excel("metadata_SRP128128.xlsx")
-meta<-na.omit(meta)
-abundance<-read.csv("microbiome_ASVs.csv")
-abundance.df<-as.data.frame(t(abundance))
+## Data Quality control
 
-colnames(abundance.df)<-abundance.df[1,]
-abundance.df<-abundance.df[-1,]
+Packages used:
+dplyr
+ggplot2
+tidyverse
+lubridate
+plotly
+patchwork
 
-abundance.df$Run<-rownames(abundance.df)
-asv.meta<-merge(meta, abundance.df, by = "Run")
-library(dplyr)
+1. Remove NAs and NANs.
+2. The variables in the metadata were classified incorrectly, where numeric data was classified as character data.  All relevant variables and factors were re-formatted to reflect correct classification for downstream visualization and modeling. 
+3. Remove samples with low reads.  We set our threshold to 4000 reads with 'rowSums'.
+4. Remove ASVs with low totals. We set our threshold to 10, with 'colSums'.
+5. Separate data into two datasets for "before" and "during" treatment
+6. Histograms: Visualize data distribution for both of the datasets with each of the response variables:  butyrate, acetate and propionate.
+7. Visualize Data with ordination plots.  You can check the stress of the MDS with 'stressplot' 
+8. Extract the MDS scores to create a dataframe with 'mds$points'
+8. Plot the MDS results with ggplot2
 
-rownames(asv.meta)<-asv.meta$Run
-asv.meta<-asv.meta[, -1]
+## Random Forest Modeling
 
-#======Quality control
+1. Split the data into training:validation, 70:30.
+2. Train null model
+3. Predict validation data
+4. Establish performance metrics
+5. Hypertune (this doesn't change the model that much, but it's standard practice
+      a.  Write a for loop to capture R^2 and mean squared error values for the model.
+      b. Create a data frame of the parameter combinations and then find the best model.
+      c. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
 
-##The variables in the metadata were classified incorrectly, where numeric data was classified as character data.  All relevant variables and ##factors were re-formatted to reflect correct classification for downstream visualization and analysis.
-
-#microbiome/R_Scripts/2024-02-06_datavis_and_QC.R
-# ---- format data ----
-asv.meta.df$Butyrate <- as.numeric(asv.meta.df$Butyrate)
-asv.meta.df$Acetate <- as.numeric(asv.meta.df$Acetate)
-asv.meta.df$Propionate <- as.numeric(asv.meta.df$Propionate)
-asv.meta.df$supplement <- as.factor(asv.meta.df$supplement)
-my.asv.cols <- asv.meta.df[,c(50:ncol(asv.meta.df))]
-asv.meta.df <- asv.meta.df[,-c(50:ncol(asv.meta.df))]
-my.asv.cols <- mutate_all(my.asv.cols, function(x) as.numeric(as.character(x)))
-asv.meta.df <- cbind(asv.meta.df, my.asv.cols)
-asv.meta.df$subject <- substr(asv.meta.df$sample_title, 1, 4)
-
-#The study contained categorical data, before and during (treatments).  The data were separated based on those categories.
-
-asv.meta.df.before <- asv.meta.df[which(asv.meta.df$status == "before"),]
-asv.meta.df.during <- asv.meta.df[which(asv.meta.df$status == "during"),]
-
-#visualize the distribution of the data, use Histograms for each of the two dataframes and for each of the variables:
-
-# butyrate
-hist(asv.meta.df.before$Butyrate)
-hist(asv.meta.df.during$Butyrate)
-# acetate
-hist(asv.meta.df.before$Acetate)
-hist(asv.meta.df.during$Acetate)
-# propionate
-hist(asv.meta.df.before$Propionate)
-hist(asv.meta.df.during$Propionate)
-# test ASV
-hist(asv.meta.df.before$ATCGGAATTACTGGGCGTAAAGGGTGCGCAGGCGGTTGAGTAAGACAGATGTGAAATCCCCGAGCTTAACTCGGGAATGGCATATGTGACTGCTCGACTAGAGTGTGTCAGAGGGAGGTGGAATTCCACGTGTAGCAGTGAAATGCGTAGATATGTGGAAGAACACCGATGGCGAAGGCAGCCTCCTGGGACATAACTGACGCTCAGGCACGA)
-
-#For multivariate data such as microbiome data, it is helpful to visualize it in an ordination plot, such as in a non-metric multidimensional scale (NMDS).  This can help reveal any obvious grouping or clustering of samples based on variables or factors. 
-
-# ---- ordinations ----
-
-my.scfa.names <- c("Acetate", "Butyrate", "Propionate")
-scfa.df.before <- asv.meta.df.before[,which(colnames(asv.meta.df.before) %in% c(my.scfa.names, "sample_title", "subject"))]
-scfa.df.during <- asv.meta.df.during[,which(colnames(asv.meta.df.during) %in% c(my.scfa.names, "sample_title", "subject"))]
-scfa.mat <- as.matrix(scfa.df.during[,c(1:3)])
-scfa.mat <- na.omit(scfa.mat)
-# dimcheckMDS(scfa.mat)
-NMS <- metaMDS(scfa.mat, distance = "bray", k = 3)
-# goodness(NMS)
-stressplot(NMS)
-scfa.nmds <- as.data.frame(NMS$points)  #Using the scores function from vegan to extract the site scores and convert to a data.frame
-scfa.nmds <- cbind(scfa.nmds, na.omit(scfa.df.during))
-ggplot(data = scfa.nmds) +
-  geom_point(aes(x = MDS1, y = MDS2)) +
-  theme_bw()
-
-# ASVs
-asv.df.during <- asv.meta.df.during[,c(50:ncol(asv.meta.df.during)-1)] # only numeric ASV data
-# asv.df.during <- mutate_all(asv.df.during, function(x) as.numeric(as.character(x)))
-asv.df.during <- na.omit(asv.df.during)
-asv.df.during <- asv.df.during[which(rowSums(asv.df.during) > 4000),]
-asv.df.during <- asv.df.during[,which(colSums(asv.df.during) > 10)] # remove ASVs with less than 10 reads across all samples
-asv.mat <- as.matrix(asv.df.during)
-# dimcheckMDS(asv.mat)
-NMS <- metaMDS(asv.mat, distance = "bray", k = 3)
-# goodness(NMS)
-stressplot(NMS)
-asv.nmds <- as.data.frame(NMS$points)  #Using the scores function from vegan to extract the site scores and convert to a data.frame
-# asv.nmds <- cbind(asv.nmds, na.omit(asv.df.during))
-@@ -105,6 +108,7 @@
-
-ggplot(data = asv.nmds) +
-  geom_point(aes(x = MDS1, y = MDS2)) +
-  labs(x = "Dim 1", y = "Dim 2") +
-  theme_bw()
-
-
+Potential Parameters to consider:
+      a. Number of trees --> feel it out with 100, 200...upto 500.
+      b. Number of edges
+      c. mtry --> how many times to try each
+      d. Node size
+      e. sampsize
+      f. OOB RMSE
 
 
 
