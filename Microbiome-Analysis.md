@@ -40,6 +40,9 @@ patchwork
 7. Visualize Data with ordination plots.  You can check the stress of the MDS with 'stressplot' 
 8. Extract the MDS scores to create a dataframe with 'mds$points'
 8. Plot the MDS results with ggplot2
+### Histograms
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/b8627377-67b9-4a52-8e7a-b49877267588)
+
 
 ## Random Forest Modeling
 
