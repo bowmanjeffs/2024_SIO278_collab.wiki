@@ -13,8 +13,7 @@ The RF model created utilized data from the following study:
 Packages used to read in data: readxl, tidyverse
 
 
-## Merge ASV abundance table with metadata
-
+## Merge ASV abundance table with metadata  (Refer to "2024-01-30_merge_abundance_and_metadata.R")
 1. The ASV file was transposed so that sample names (or "Run") were the rows and the ASVs were the columns.
 2. The meta data did not require transposing.  
 3. A column was created containing the samples names, which we named "Run" in the both dataframes to merge the files by the sample names ("Run") into one dataframe (see line  
@@ -45,11 +44,14 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 ### Ordination Plots
 
 
-## Random Forest Modeling: First set up the data for random forest modeling
-additional packages used:  Boruta, ranger, caret, e1071, randomForest.  We used Boruta to determine which ASV predictors as only the ASVs that Boruta has determined to be decent predictors (see "2024-02-13_microbiome_RF.R)
+## Random Forest Modeling
 
-1. Split the data into training:validation, 70:30 
-2. Train null model (line 79)
+Additional packages used:  Boruta, ranger, caret, e1071, randomForest.   
+(Refer to the code in "2024-02-13_microbiome_RF.R")
+
+1. Set up data for modeling: We used Boruta to determine which ASV predictors as only the ASVs that Boruta has determined to be decent predictors
+2. Split the data into training:validation, 70:30 
+3. Train null model (line 79)
 
 
 ### Plot actual vs predicted values with training and validation data: 
