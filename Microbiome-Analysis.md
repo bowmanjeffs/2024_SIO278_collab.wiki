@@ -61,21 +61,42 @@ Validation data
 
 3. Predict validation data (line 90): Assessing the model on validation data
 
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/57dc9a13-bb57-4ae7-8e2f-54a27d88f24f)
-Model 1
-
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/6c17b9e0-0735-48f8-811e-2fbc3673bfd3)
-Model 2
-
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3f8fd9b4-0cc5-4e2c-83ed-762806f954a4)
-Model 3
-
-
-4. Establish performance metrics
+4. Establish performance metrics 
 5. Hypertune (this doesn't change the model that much, but it's standard practice)
     1. Write a for loop to capture R^2 and mean squared error values for the model.
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
+
+### Butyrate
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/57dc9a13-bb57-4ae7-8e2f-54a27d88f24f)
+Butyrate model 1:  Using original null model on the validation data
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/6c17b9e0-0735-48f8-811e-2fbc3673bfd3)
+Butyrate model 2:  Hypertuned the model
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3f8fd9b4-0cc5-4e2c-83ed-762806f954a4)
+Butyrate model 3:  Running the model on the entire dataset
+
+### Acetate
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/361823f5-21fb-4ee0-a51a-3c569daa8ae7)
+model 1:  Using original null model on the validation data
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/be5c3956-47c8-4de9-aae4-1ffc49057d29)
+model 2:  Hypertuned model
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3cbfa651-7453-4b0f-b918-75a6cdde5683)
+model 3:  Running the model on the entire dataset
+
+### Propionate
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/cb6340f4-6c8f-45c6-b313-d107206e0dec)
+model 1
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/7f18c212-0596-4864-b67d-9872993e4b91)
+model 2
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/d3a85e69-885b-498f-a7a4-a63986fc1e42)
+model 3
 
 ### Potential Parameters to consider:
 1. Number of trees --> feel it out with 100, 200...upto 500.
