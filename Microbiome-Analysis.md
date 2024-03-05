@@ -5,10 +5,9 @@ The RF model created utilized data from the following study:
 
 ## Download the data
 1. To download the data, you will need the SRA tool kit 
-2. Download the data from NCBI
-      -Two separate files were downloaded from NCBI (See code line 1):
-           * Abundance table of 16S rRNA amplicon sequencing data 
-           * Metadata
+2. Download the data from NCBI. Two separate files were downloaded from NCBI (See code line 1):
+     a. Abundance table of 16S rRNA amplicon sequencing data 
+     b. Metadata
 
 ## Read in data
 Packages used to read in data:
