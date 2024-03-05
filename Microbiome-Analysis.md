@@ -47,7 +47,7 @@ patchwork
 2. Train null model
 3. Predict validation data
 4. Establish performance metrics
-5. Hypertune (this doesn't change the model that much, but it's standard practice
+5. Hypertune (this doesn't change the model that much, but it's standard practice)
     1. Write a for loop to capture R^2 and mean squared error values for the model.
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
