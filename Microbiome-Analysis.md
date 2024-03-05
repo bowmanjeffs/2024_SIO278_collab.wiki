@@ -3,13 +3,14 @@
 # Read in data from NCBI
 
 There were two separate files:
-1. 16S amplicon sequencing data
+1. Abundance table of 16S rRNA amplicon sequencing data 
 2. Metadata
 
-The data was read in with readxl package.
+
+## The data was read in with readxl package.
 The ASV file was transposed so that sample names (or "Run") were the rows and the ASVs were the columns.
 The meta data was read in and did not require transposing.  However, there were a number of NAs that needed to be removed.
-##A column was created containing the samples names, which we named "Run" in the both dataframes to merge the files by the sample names ("Run") into one dataframe. 
+A column was created containing the samples names, which we named "Run" in the both dataframes to merge the files by the sample names ("Run") into one dataframe (see line . 
 
 
 install.packages("readxl")
