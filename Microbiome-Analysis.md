@@ -36,8 +36,7 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork
 8. Plot the MDS results with ggplot2
 
 ### Histograms
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/499a21b4-af7b-4311-a878-b7d20a0420a3)
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/2b24f81c-db4f-44e5-b542-b924ba6f9bdb)
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/499a21b4-af7b-4311-a878-b7d20a0420a3), ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/2b24f81c-db4f-44e5-b542-b924ba6f9bdb)
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/1e5e2cec-234a-41c2-9d4c-4db5dc500905)
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/bc3b3b5e-e785-425c-b1db-a98b66a776f3)
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/a4b50a2d-350c-4a1d-96bf-9dbfec9fce75)
