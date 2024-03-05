@@ -5,7 +5,9 @@ The RF model created utilized data from the following study:
 
 ## Download the data
 1. To download the data, you will need the SRA tool kit 
-2. Download the data from NCBI. Two separate files were downloaded from NCBI (See code line 1):  i) Abundance table of 16S rRNA amplicon sequencing data and, ii) Metadata
+2. Download the data from NCBI. Two separate files were downloaded from NCBI (See code line 1): 
+    1. Abundance table of 16S rRNA amplicon sequencing data
+    2. Metadata
 
 ## Read in data
 Packages used to read in data:
@@ -51,12 +53,12 @@ patchwork
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
 
 Potential Parameters to consider:
-      a. Number of trees --> feel it out with 100, 200...upto 500.
-      b. Number of edges
-      c. mtry --> how many times to try each
-      d. Node size
-      e. sampsize
-      f. OOB RMSE
+      1. Number of trees --> feel it out with 100, 200...upto 500.
+      2. Number of edges
+      3. mtry --> how many times to try each
+      4. Node size
+      5. sampsize
+      6. OOB RMSE
 
 
 
