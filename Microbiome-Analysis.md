@@ -4,8 +4,8 @@ The RF model created utilized data from the following study:
 ### Baxter, N. T., Schmidt, A. W., Venkataraman, A., Kim, K. S., Waldron, C., & Schmidt, T. M. (2019). Dynamics of Human Gut Microbiota and Short-Chain Fatty Acids in Response to Dietary Interventions with Three Fermentable Fibers. mBio, 10(1), e02566-18. [https://doi.org/10.1128/mBio.02566-18](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6355990/)
 
 ## Download the data
-1. To download the data, you will need the SRA tool kit 
-2. Download the data from NCBI. Two separate files were downloaded from NCBI (See code line 1): 
+1. To download the data, you will need to download the SRA tool kit 
+2. Download the data from NCBI. Two separate files were downloaded from NCBI (Refer to ): 
     1. Abundance table of 16S rRNA amplicon sequencing data
     2. Metadata
 
@@ -22,7 +22,7 @@ Packages used to read in data: readxl, tidyverse
 
 ## Data quality control
 
-Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork
+Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 
 1. Remove NAs and NANs.
 2. The variables in the metadata were classified incorrectly, where numeric data was classified as character data.  All relevant variables and factors were re-formatted to reflect correct classification for downstream visualization and modeling. 
@@ -45,11 +45,16 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork
 ### Ordination Plots
 
 
-## Random Forest Modeling
+## Random Forest Modeling: First set up the data for random forest modeling
+additional packages used:  Boruta, ranger, caret, e1071, randomForest.  We used Boruta to determine which ASV predictors as only the ASVs that Boruta has determined to be decent predictors (see "2024-02-13_microbiome_RF.R)
 
-1. Split the data into training:validation, 70:30.
-2. Train null model
-3. Predict validation data
+1. Split the data into training:validation, 70:30 
+2. Train null model (line 79)
+
+### Training Data plots: plotting actual vs predicted 
+[ModelA.training.actual_vs_pred.pdf](https://github.com/bowmanjeffs/2024_SIO278_collab/files/14501330/ModelA.training.actual_vs_pred.pdf)
+
+3. Predict validation data (line 90) 
 4. Establish performance metrics
 5. Hypertune (this doesn't change the model that much, but it's standard practice)
     1. Write a for loop to capture R^2 and mean squared error values for the model.
