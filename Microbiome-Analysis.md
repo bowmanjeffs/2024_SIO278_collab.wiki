@@ -20,7 +20,7 @@ Packages used to read in data: readxl, tidyverse
 3. A column was created containing the samples names, which we named "Run" in the both dataframes to merge the files by the sample names ("Run") into one dataframe (see line  
 
 
-## Data Quality control
+## Data quality control
 
 Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork
 
