@@ -1,6 +1,6 @@
 **Welcome to the 2024_SIO278_collab wiki!**
 
-#Reading in data downloaded from NCBI 
+# Reading in the data from NCBI
 
 ##There were two separate files, ASVs and the metadata. 
 ##The data was read in with readxl package.
