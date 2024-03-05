@@ -55,7 +55,7 @@ Additional packages used:  Boruta, ranger, caret, e1071, randomForest.
 
 
 ### Plot actual vs predicted values with training and validation data: 
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/6dfc0ceb-ebcb-4daf-90a4-3a3f20f8bbd9)
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/91c1557a-a635-4a9f-8de6-54f75d458866)
 Training data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/106cbd79-06d7-40ad-8d70-e9cda8b4aa98)
