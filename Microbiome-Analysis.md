@@ -51,10 +51,26 @@ additional packages used:  Boruta, ranger, caret, e1071, randomForest.  We used 
 1. Split the data into training:validation, 70:30 
 2. Train null model (line 79)
 
-### Training Data plots: plotting actual vs predicted 
-[ModelA.training.actual_vs_pred.pdf](https://github.com/bowmanjeffs/2024_SIO278_collab/files/14501330/ModelA.training.actual_vs_pred.pdf)
 
-3. Predict validation data (line 90) 
+### Plot actual vs predicted values with training and validation data: 
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/6dfc0ceb-ebcb-4daf-90a4-3a3f20f8bbd9)
+Training data
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/106cbd79-06d7-40ad-8d70-e9cda8b4aa98)
+Validation data
+
+3. Predict validation data (line 90): Assessing the model on validation data
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/57dc9a13-bb57-4ae7-8e2f-54a27d88f24f)
+Model 1
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/6c17b9e0-0735-48f8-811e-2fbc3673bfd3)
+Model 2
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3f8fd9b4-0cc5-4e2c-83ed-762806f954a4)
+Model 3
+
+
 4. Establish performance metrics
 5. Hypertune (this doesn't change the model that much, but it's standard practice)
     1. Write a for loop to capture R^2 and mean squared error values for the model.
