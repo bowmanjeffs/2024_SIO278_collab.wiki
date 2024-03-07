@@ -33,8 +33,8 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 8. Extract the MDS scores to create a dataframe with 'mds$points' and 'cbind' with the relevant variables
 8. Plot the MDS results with ggplot2
 
-### Histograms
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/499a21b4-af7b-4311-a878-b7d20a0420a3)
+### Histograms to visualize data distribution of each response variable
+<img width="458" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/f66e3792-0107-4f68-b799-a5fe68fcd4a6">
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/2b24f81c-db4f-44e5-b542-b924ba6f9bdb)
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/1e5e2cec-234a-41c2-9d4c-4db5dc500905)
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/bc3b3b5e-e785-425c-b1db-a98b66a776f3)
