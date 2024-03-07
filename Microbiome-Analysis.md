@@ -60,17 +60,20 @@ Additional packages used:  Boruta, ranger
 (Refer to the code in "2024-02-13_microbiome_RF.R")
 
 1. Split the data into training:validation, 70:30 (line 50).
-2. Set up data for modeling: We used Boruta to determine which ASV predictors so that we use/keep only the ASVs that Boruta has determined to be decent predictors (line 58).
+2. Set up data for modeling: We used Boruta to determine which ASV predictors produce worse output than a randomized version of themselves and use/keep only the ASVs that Boruta has determined to be decent predictors (line 58).
 3. Train null model (line 79). 
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/da263109-94f5-493b-b59d-8e3da99843fd">
 
-Model trained on training data: actual observations vs model predictions
+RF model trained on training data (70% of the data): actual observations vs model predictions
 
 4. Calculate the square root of the mean squared error of the model (line 82).  RMSE = 33.02577. This puts a 
 5. Predict validation data (line 90): Assessing the model on validation data
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/28df354d-918a-4768-851c-651ba5f371db">
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/9772f4ae-4eb3-4c69-96f0-c146cf7b2f45">
 
-Trained model run on validation data: actual observations vs model predictions
+Assessing the RF model run on validation data: actual observations vs model predictions (left), compared against a linear model of the validation data (right)
+
+
 
 6. Establish performance metrics 
 7. Hypertune (this doesn't change the model that much, but it's standard practice)
