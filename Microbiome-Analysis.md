@@ -46,7 +46,8 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 ### Ordination Plots
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/5827e8ff-870c-4411-936b-081dc36afc23">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/27125ad7-87f0-430c-9ac0-f11edbcd74ee">
-Stressplot of short chain fatty acid (scfa) dis(similarity) matrix
+
+Stressplot of short chain fatty acid (scfa) dis(similarity) matrix (left), MDS ordination of scfa variable (right)
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/84e4f001-7487-4498-ba35-f29cabb756e9)
 
