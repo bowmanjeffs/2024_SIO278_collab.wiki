@@ -13,102 +13,33 @@ We then had to manually edit Metadata files to match ASVs:
 
 Then in R we imported the metadata ASVs. We had to shift the metadata sheet down one row and to the right one column so that it aligned with the ASV file. We then merged the two files together using the merge command.
 
-To validate the merge we made histograms, ran a metaMDS to get statistical results, and an NMDS to visualise metaMDS results
+To validate the merge we made histograms, ran a metaMDS to get statistical results, stessplots, and an NMDS to visualise metaMDS results
 
 Histograms:
 
-metaMDS:
 
-NMDS:
-![h](BLE/BLE_images/NMDS.png)
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/Screenshot%202024-03-05%20at%2012.35.37%20PM.png"  height="348" width="348" >
 
-## housekeeping code and calling things in
-#Packages you will be using (may need to download first)
->library(readr)
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/Screenshot%202024-03-05%20at%2012.35.49%20PM.png"  height="348" width="348" >
 
->library(tidyverse)
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/Screenshot%202024-03-05%20at%2012.36.01%20PM.png"  height="348" width="348" >
 
->library(ggplot2)
-
->library(readxl)
-
->library(lubridate)
-
->library(vegan)
+Histograms were made for all variables with numerical data, excluding filter size which was just 2 different filter sizes
 
 
 
-#Set your working directory
 
->setwd(“/your path/ BLE_LTER_DATA”)
-#Open your CSV table 
+MetaMDS and NMDS:
 
->BLE_ASVs.csv<- read.csv("/your path/BLE_ASVs.csv.gz")
-#Transpose because the .csv is currently flipped and will not merge properly with the metadata
 
->BLE_ASVs_flipped &lt;- t(BLE_ASVs_csv)
->Open your metadata file
->METADATA_csv -> read_csv(“/your path/FINAL_METADATA.csv”)
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/NMDS.png"  height="348" width="348" >
 
-## Formatting datasheets and Merging
+NMDS was used to visualize the dissamilarity between variables and MetaMDS gave statistical output in numerical form to describe the dissimilarity between samples
 
-#The current format of the asv table is off and will not allow you to merge properly with your metadata so you must
+Stressplot: 
 
-**# A **
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/stress.png"  height="348" width="348" >
 
->new_headers1 <- as.character(BLE_ASVs_flipped[1,])
+The stress plot is used to visualize the stress values associated with different solutions from an ordination method, such as NMDS. This will accesss the goodness-of-fit for the ordination 
 
-**# B**
-
->BLE_ASVs_flipped2 <- BLE_ASVs_flipped[-1, ]
-
-**# C**
-
->colnames(BLE_ASVs_flipped2) <- new_headers1
-
-#And finally add in the new column and insert row names
->BLE_ASVs_flippedfinal <- cbind(Run = rownames(BLE_ASVs_flipped2), BLE_ASVs_flipped2)
-
-**# Merging the data**
-> commoncol2 <- “Run”
-
-> MergedData2 <- merge(METADATA_csv, BLE_ASVs_flippedfinal, by = commoncol2)
-## Validating Data
-
-**# Checking with histograms**
-
-#Read the column of interest in MergedData2 from cell 4-23 and made histograms of numeric data using a loop and ignoring categorical data
->DataToCheck <- c("Temp(degC)", "Salinity", "DO(%)", "DO(mg/L)", "pH", "Chl(ug/L)")
->DataToCheck2 <- colnames(MergedData2)[4:23]
->for (col in DataToCheck2){
-  if (is.numeric(MergedData2[[col]])){
-    hist(MergedData2[[col]], main = paste("Histogram of", col), xlab = col, col = "lightblue", border
-         = "black")
-  } else{
-    cat("Skipping", col, "as it is not number. \n")
-  }
-}
-
-**# Checking with stats**
-#Making a new dataset of the columns selected
-
->myEnvData <- c("16s_18s", "Temp(degC)", "Salinity", "DO(%)", "DO(mg/L)", "pH", "Chl(ug/L)", "H2O-δ18O(‰)", "DOC(mg/L)", "TDN(mg/L)", "NO3(μM)", "NH4(μM)", "Bacteriax108cells/L", "POC(μg/L)", "POC-δ13C(‰)", "PN(μg/L)", "PN-δ15N(‰)", "chlorophyll_a_(μg/L)")
-
->EnvData <- MergedData2[,which(colnames(MergedData2) %in% c(myEnvData, "sample_title", "subject"))]
-
-#as.matrix puts the data into a matrix and na.omits removes “NA” values
->EnvData.mat <- as.matrix(EnvData[,c(1:18)])
-
->EnvData.mat <- na.omit(EnvData.mat)
- 
-BLE <- metaMDS(EnvData.mat, distance = "bray", k = 2) #what k to use → 2 makes sense since we are producing a 2 dimensional figure 
-**# Stressplot**
->stressplot(BLE)
-# **NMDS plots**
-#Making a subset of the points in the BLE data frame and using cbind to merge with the MergedData2 with the “NA” values omitted. Then, using ggplot, made an NMDS plot
->BLE.nmds <- as.data.frame(BLE$points) 
-
->BLE.nmds <- cbind(BLE.nmds, na.omit(MergedData2))
-
->ggplot(data = BLE.nmds) + geom_point(aes(x = MDS1, y = MDS2)) + theme_bw()
 
