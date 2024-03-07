@@ -93,10 +93,12 @@ Assessing the RF model run on validation data: actual observations vs model pred
 Butyrate model 1:  Original null model (with unoptimized parameters) applied to validation data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/6c17b9e0-0735-48f8-811e-2fbc3673bfd3)
+
+Butyrate model 2:  Hypertuned model (optimized parameters) trained on training data 
+
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3f8fd9b4-0cc5-4e2c-83ed-762806f954a4)
 
-Butyrate model 2:  Hypertuned model (optimized parameters) re-trained on training data (left)
-Butyrate model 3:  Hypertuned model applied to the entire dataset (right)
+Butyrate model 3:  Hypertuned model, trained and applied to the entire dataset 
 
 ### Acetate
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c689c324-3dc7-4fc7-8f0b-07b9a286c108)
@@ -104,10 +106,12 @@ Butyrate model 3:  Hypertuned model applied to the entire dataset (right)
 model 1:  Original null model on the validation data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/77c90599-5f93-496f-87eb-005123820a71)
+
+model 2:  Hypertuned model trained on training data
+
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/17aa394c-ad99-421e-a1fd-9f794e6fb419)
 
-model 2:  Hypertuned model (left)
-model 3:  Hypertuned, trained and applied to the entire dataset (right)
+model 3:  Hypertuned, trained and applied to the entire dataset
 
 ### Propionate
 
@@ -116,10 +120,12 @@ model 3:  Hypertuned, trained and applied to the entire dataset (right)
 model 1:  Original null model on the validation data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c76e8c83-8201-4b86-bb39-992b55299256)
+
+model 2: Hypertuned model retrained on training data
+
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/89261b6f-1dff-4b04-80cc-b6517deedc04)
 
-model 2: Hypertuned model (left)
-model 3: Hypertuned, trained and applied to the entire dataset (right)
+model 3: Hypertuned, trained and applied to the entire dataset
 
 
 
