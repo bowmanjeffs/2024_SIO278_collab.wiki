@@ -40,8 +40,7 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/398d483e-4e18-47c2-8714-bcc7833e6ec6">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/a88171f3-428e-46e2-b364-2c9775e9b236">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/b24fdf48-7ab4-4077-a9e5-1a8cefbcb34c">
-<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/42c8183f-8981-4798-96e6-ef061108874a">
-
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/97360849-93f5-434e-90f9-8b230d7396c4">
 
 ### Ordination Plots
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/5827e8ff-870c-4411-936b-081dc36afc23">
