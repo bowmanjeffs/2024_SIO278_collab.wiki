@@ -75,15 +75,16 @@ Assessing the RF model run on validation data: actual observations vs model pred
 
 
 
-6. Establish performance metrics 
+6. Establish performance metrics: Define the parameter space.  There are several parameters to consider (see below, "Potential Parameters to consider"). Using 'expand.grid' make a data frame with all of the settings and ranges to try (line 113). 
+
 7. Hypertune (this doesn't change the model that much, but it's standard practice)
-    1. Write a for loop to capture R^2 and mean squared error values for the model.
+    1. Write a for loop to capture R^2 and mean squared error values for every combination of the parameter settings tested (line 121).
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
 
 ### Potential Parameters to consider:
-1. Number of trees --> feel it out with 100, 200...upto 500.
-2. Number of edges
+1. Number of trees 'ntree' in R package randomForest --> feel it out with 100, 200...upto 500. 
+2. Number of edges 'n.edges' --> samething as 'ntree', but different term in R package random
 3. mtry --> how many times to try each
 4. Node size
 5. sampsize
