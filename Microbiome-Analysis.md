@@ -61,7 +61,11 @@ Additional packages used:  Boruta, ranger
 
 1. Set up data for modeling: We used Boruta to determine which ASV predictors so that we use/keep only the ASVs that Boruta has determined to be decent predictors
 2. Split the data into training:validation, 70:30 
-3. Train null model (line 79)
+3. Train null model (line 79) 
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/da263109-94f5-493b-b59d-8e3da99843fd">
+
+Plot: Actual observations vs predictions
+
 4. Calculate the square root of the mean squared error of the model (line 82).  RMSE = 33.02577. This puts a 
 4. Predict validation data (line 90): Assessing the model on validation data
 5. Establish performance metrics 
@@ -78,35 +82,45 @@ Additional packages used:  Boruta, ranger
 5. sampsize
 6. OOB RMSE
 
-### Butyrate : 
+
+### Model applied to validation data for Butyrate: 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/57dc9a13-bb57-4ae7-8e2f-54a27d88f24f)
+
 Butyrate model 1:  Original null model on the validation data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/6c17b9e0-0735-48f8-811e-2fbc3673bfd3)
+
 Butyrate model 2:  Hypertuned model
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3f8fd9b4-0cc5-4e2c-83ed-762806f954a4)
+
 Butyrate model 3:  Hypertuned, trained and applied to the entire dataset
 
 ### Acetate
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/361823f5-21fb-4ee0-a51a-3c569daa8ae7)
+
 model 1:  Original null model on the validation data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/be5c3956-47c8-4de9-aae4-1ffc49057d29)
+
 model 2:  Hypertuned model
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3cbfa651-7453-4b0f-b918-75a6cdde5683)
+
 model 3:  Hypertuned, trained and applied to the entire dataset
 
 ### Propionate
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/cb6340f4-6c8f-45c6-b313-d107206e0dec)
+
 model 1:  Original null model on the validation data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/7f18c212-0596-4864-b67d-9872993e4b91)
+
 model 2: Hypertuned model
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/d3a85e69-885b-498f-a7a4-a63986fc1e42)
+
 model 3: Hypertuned, trained and applied to the entire dataset
 
 
