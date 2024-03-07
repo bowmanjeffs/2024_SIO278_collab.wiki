@@ -16,7 +16,7 @@ Packages used to read in data: readxl, tidyverse
 ## Merge ASV abundance table with metadata  (Refer to "2024-01-30_merge_abundance_and_metadata.R")
 1. The ASV file was transposed so that sample names (or "Run") were the rows and the ASVs were the columns.
 2. The meta data did not require transposing.  
-3. A column was created containing the samples names, which we named "Run" in the both dataframes to merge the files by the sample names ("Run") into one dataframe (see line  
+3. A column was created containing the samples names, which we named "Run" in the both dataframes to merge the files by the sample names ("Run") into one dataframe (line 31).
 
 
 ## Data quality control (Refer to "2024-02-06_datavis_and_QC.R")
