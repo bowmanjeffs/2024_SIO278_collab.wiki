@@ -65,7 +65,7 @@ Additional packages used:  Boruta, ranger
 
 RF model trained on training data (70% of the data): actual observations vs model predictions
 
-4. Calculate the square root of the mean squared error of the model (line 82).  RMSE = 33.02577. This puts a 
+4. Calculate the square root of the mean squared error of the model (line 82). This tells you the accuracy of the model when used on data that it hasn't been trained on.  
 5. Predict validation data (line 90): Assessing the model on validation data
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/28df354d-918a-4768-851c-651ba5f371db">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/9772f4ae-4eb3-4c69-96f0-c146cf7b2f45">
