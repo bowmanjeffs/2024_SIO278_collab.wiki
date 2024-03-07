@@ -33,7 +33,7 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 8. Extract the MDS scores to create a dataframe with 'mds$points' and 'cbind' with the relevant variables
 8. Plot the MDS results with ggplot2
 
-### Histograms to visualize data distribution of each response variable
+### Histograms visualizing data distribution for each response variable
 
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c8426557-490e-4eb8-a029-c3520946ef90">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/edeb99b6-d87a-484a-bbf5-ab4fb9bd3574">
@@ -59,17 +59,21 @@ Stressplot of ASVs dis(similarity) matrix (left), MDS ordination of ASV data (le
 Additional packages used:  Boruta, ranger   
 (Refer to the code in "2024-02-13_microbiome_RF.R")
 
-1. Set up data for modeling: We used Boruta to determine which ASV predictors so that we use/keep only the ASVs that Boruta has determined to be decent predictors
-2. Split the data into training:validation, 70:30 
-3. Train null model (line 79) 
+1. Split the data into training:validation, 70:30 (line 50).
+2. Set up data for modeling: We used Boruta to determine which ASV predictors so that we use/keep only the ASVs that Boruta has determined to be decent predictors (line 58).
+3. Train null model (line 79). 
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/da263109-94f5-493b-b59d-8e3da99843fd">
 
-Plot: Actual observations vs predictions
+Model trained on training data: actual observations vs model predictions
 
 4. Calculate the square root of the mean squared error of the model (line 82).  RMSE = 33.02577. This puts a 
-4. Predict validation data (line 90): Assessing the model on validation data
-5. Establish performance metrics 
-6. Hypertune (this doesn't change the model that much, but it's standard practice)
+5. Predict validation data (line 90): Assessing the model on validation data
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/28df354d-918a-4768-851c-651ba5f371db">
+
+Trained model run on validation data: actual observations vs model predictions
+
+6. Establish performance metrics 
+7. Hypertune (this doesn't change the model that much, but it's standard practice)
     1. Write a for loop to capture R^2 and mean squared error values for the model.
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
