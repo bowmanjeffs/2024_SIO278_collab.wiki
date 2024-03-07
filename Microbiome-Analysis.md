@@ -34,17 +34,18 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 8. Plot the MDS results with ggplot2
 
 ### Histograms to visualize data distribution of each response variable
-<img width="458" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/f66e3792-0107-4f68-b799-a5fe68fcd4a6">
 
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/2b24f81c-db4f-44e5-b542-b924ba6f9bdb)
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/1e5e2cec-234a-41c2-9d4c-4db5dc500905)
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/bc3b3b5e-e785-425c-b1db-a98b66a776f3)
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/a4b50a2d-350c-4a1d-96bf-9dbfec9fce75)
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/67846c1c-ffe6-4c16-802c-ce339c73c620)
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c8426557-490e-4eb8-a029-c3520946ef90">
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/edeb99b6-d87a-484a-bbf5-ab4fb9bd3574">
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/398d483e-4e18-47c2-8714-bcc7833e6ec6">
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/a88171f3-428e-46e2-b364-2c9775e9b236">
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/b24fdf48-7ab4-4077-a9e5-1a8cefbcb34c">
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/42c8183f-8981-4798-96e6-ef061108874a">
+
 
 ### Ordination Plots
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/d0f98e23-6349-4de3-b2da-6098d99b4c02)
-
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/5827e8ff-870c-4411-936b-081dc36afc23">
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/27125ad7-87f0-430c-9ac0-f11edbcd74ee">
 Stressplot of short chain fatty acid (scfa) dis(similarity) matrix
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/84e4f001-7487-4498-ba35-f29cabb756e9)
