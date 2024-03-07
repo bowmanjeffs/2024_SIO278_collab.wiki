@@ -42,7 +42,13 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/67846c1c-ffe6-4c16-802c-ce339c73c620)
 
 ### Ordination Plots
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/d0f98e23-6349-4de3-b2da-6098d99b4c02)
 
+Stressplot of short chain fatty acid (scfa) dis(similarity) matrix
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/84e4f001-7487-4498-ba35-f29cabb756e9)
+
+MDS ordination of scfa variable
 
 ## Random Forest Modeling
 
