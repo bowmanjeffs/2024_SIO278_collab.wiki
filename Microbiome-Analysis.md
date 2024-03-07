@@ -101,15 +101,15 @@ Butyrate model 2:  Hypertuned model (optimized parameters) re-trained on trainin
 Butyrate model 3:  Hypertuned model applied to the entire dataset
 
 ### Acetate
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/361823f5-21fb-4ee0-a51a-3c569daa8ae7)
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c689c324-3dc7-4fc7-8f0b-07b9a286c108)
 
 model 1:  Original null model on the validation data
 
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/be5c3956-47c8-4de9-aae4-1ffc49057d29)
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/77c90599-5f93-496f-87eb-005123820a71)
 
 model 2:  Hypertuned model
 
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3cbfa651-7453-4b0f-b918-75a6cdde5683)
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/17aa394c-ad99-421e-a1fd-9f794e6fb419)
 
 model 3:  Hypertuned, trained and applied to the entire dataset
 
