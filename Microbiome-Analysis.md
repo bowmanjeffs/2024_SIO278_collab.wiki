@@ -47,27 +47,28 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/5827e8ff-870c-4411-936b-081dc36afc23">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/27125ad7-87f0-430c-9ac0-f11edbcd74ee">
 
-Stressplot of short chain fatty acid (scfa) dis(similarity) matrix (left), MDS ordination of scfa variable (right)
+Stressplot of short chain fatty acid (SCFA) dis(similarity) matrix (left), MDS ordination of SCFA data (right). 
 
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/84e4f001-7487-4498-ba35-f29cabb756e9)
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/8d9b1d35-fb2c-438c-8b87-9c524874b78b">
+<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/ef630d03-5763-4c2a-a9d4-91bc9cf0f484">
 
-MDS ordination of scfa variable
+Stressplot of ASVs dis(similarity) matrix (left), MDS ordination of ASV data (left)
 
 ## Random Forest Modeling
 
-Additional packages used:  Boruta, ranger, caret, e1071, randomForest.   
+Additional packages used:  Boruta, ranger   
 (Refer to the code in "2024-02-13_microbiome_RF.R")
 
-1. Set up data for modeling: We used Boruta to determine which ASV predictors as only the ASVs that Boruta has determined to be decent predictors
+1. Set up data for modeling: We used Boruta to determine which ASV predictors so that we use/keep only the ASVs that Boruta has determined to be decent predictors
 2. Split the data into training:validation, 70:30 
 3. Train null model (line 79)
+4. Calculate the square root of the mean squared error of the model (line 82).  RMSE = 33.02577. This puts a 
 4. Predict validation data (line 90): Assessing the model on validation data
 5. Establish performance metrics 
 6. Hypertune (this doesn't change the model that much, but it's standard practice)
     1. Write a for loop to capture R^2 and mean squared error values for the model.
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
-
 
 ### Potential Parameters to consider:
 1. Number of trees --> feel it out with 100, 200...upto 500.
@@ -77,7 +78,7 @@ Additional packages used:  Boruta, ranger, caret, e1071, randomForest.
 5. sampsize
 6. OOB RMSE
 
-### Butyrate
+### Butyrate : 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/57dc9a13-bb57-4ae7-8e2f-54a27d88f24f)
 Butyrate model 1:  Original null model on the validation data
 
