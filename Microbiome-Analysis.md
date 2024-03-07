@@ -90,11 +90,11 @@ Assessing the RF model run on validation data: actual observations vs model pred
 ### Model applied to validation data for Butyrate: 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/57dc9a13-bb57-4ae7-8e2f-54a27d88f24f)
 
-Butyrate model 1:  Original null model on the validation data
+Butyrate model 1:  Original null model (with unoptimized parameters) trained on the validation data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/6c17b9e0-0735-48f8-811e-2fbc3673bfd3)
 
-Butyrate model 2:  Hypertuned model (optimized parameters) on validation data
+Butyrate model 2:  Hypertuned model (optimized parameters) re-trained on training data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3f8fd9b4-0cc5-4e2c-83ed-762806f954a4)
 
