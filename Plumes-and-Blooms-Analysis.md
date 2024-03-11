@@ -65,7 +65,7 @@ Data appeared to be in good order, leading us to the next step:
 
 ## 4. Running the Model 
 
-We use a a supervised learning algorithm called a Random Forest Regression to develop our models. The first step involved partitioning our data into a training and testing subsets. We split the data into the two groups: 70% was used to train the model, and 30% was used to test the models predictive capabilities. The goal of this model is to use the relative abundance of the various ASV sequences detected in seawater sample to accurately predict an environmental parameter of interest given the relative abundance of different eukaryotic community members based on 18S ASV data. 
+We use a a supervised learning algorithm called a Random Forest Regression to develop our models. The first step involved partitioning our data into a training and testing subsets. We split the data into the two groups: 70% was used to train the model, and 30% was used to test the models predictive capabilities. The goal of this model is to accurately predict a quantitative measure of a environmental parameter of interest given the relative abundance of different eukaryotic community members based on 18S ASV data. 
 
 ***
 
