@@ -1,4 +1,4 @@
-# **Random Forest Regression Model Analysis of 18s Plumes and Blooms data from years 2011-2014**
+# **Machine Learning as a Strategy to Predict Environmental Conditions from Eukaryotic Community Structure in the Santa Barbara Channel**
 
 The goal of this project is to take a supervised machine learning approach to assess our ability to predict various environmental parameters using paired 18S eukaryote community diversity samples taken across the Santa Barbara Channel.
 
@@ -84,7 +84,7 @@ A few examples of Validation Plots are given here:
 ![plot_val_Hexfuco](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/8b52e235-181f-402d-a9b0-1096c8a288bf)
 
 
-In order to test our model, 
+In order to test our model, we predicted estimates of each environmental parameter in the "test" subset of data. This is the 30% of data that was not used to train the model. A summary of model performance is shared in the table in the next section. Here are a few examples of linear regression plots showing the predicted environmental parameter vs the actual measure of the environmental parameter. 
 
 ![plot_rf_test_btl_temp](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/79537140-695f-4c3c-98f8-e30104f281a3)
 
@@ -95,16 +95,13 @@ In order to test our model,
 ![plot_rf_test_NO3NO2](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/818c063f-e7dc-476f-b7ba-7505c1890eb0)
 
 
-
-### Summary Table 1 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from the training validation (model validation) and from the model test (predictive power). The models with the best performance are shown first. 
+**Summary Table 1 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from the training validation (model validation) and from the model test (predictive power). The models with the best performance are shown first. **
 
  Showing the environmental parameters that generated a model with the highest predictive power (greater adjusted R^2 value) first. 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/6958c904-099c-4d1d-ac80-07cd5c8dbf90)
 
-
-
-### Summary Table 2 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from model validation and from the model test (predictive power).
+**Summary Table 2 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from model validation and from the model test (predictive power).**
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/6a69aea4-023b-4832-92bf-c6e65bbe188b)
 
-
+## 6. Summary of Results 
