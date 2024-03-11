@@ -1,6 +1,8 @@
 # **Machine Learning as a Strategy to Predict Environmental Conditions from Eukaryotic Community Structure in the Santa Barbara Channel**
 
-The goal of this project is to take a supervised machine learning approach to assess our ability to predict various environmental parameters using paired 18S eukaryote community diversity samples taken across the Santa Barbara Channel.
+The goal of this project is to take a supervised machine learning approach to assess our ability to predict various environmental parameters using paired 18S eukaryote community diversity samples taken across the Santa Barbara Channel. This project was made possible by the Plumes and Blooms time series program, who have provided open access to data collected on their cruises across the Santa Barbara Channel. These cruises have been ongoing seasonally since 1996. Their goal is to analyze alternating patterns of brown ‘plumes’ that occur during the rainy winter months, and green algal ‘blooms’ that arise during the spring. 
+
+The following sections provide an overview of our analysis. 
 
 ***
 
