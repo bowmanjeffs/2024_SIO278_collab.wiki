@@ -87,7 +87,7 @@ Assessing the RF model run on validation data: actual observations vs model pred
 6. OOB RMSE
 
 
-### Model results for Butyrate: 
+### Model results 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/04fa5d87-dde2-41ef-988c-9e82e60d841c)
 
 Butyrate model 1:  Original null model (with unoptimized parameters) applied to validation data
