@@ -73,7 +73,7 @@ We use a a supervised learning algorithm called a Random Forest Regression to de
 
 In order to validate our models function, we tested the models predictive capabilities by re-feeding the model the 70% subset of data that was initially used to train it. We expect that the predicted measurement should be close to the real measurement. To examine the performance of the model, we plotted predicted vs actual measure and ran a linear model to acquire the adjusted R^2 value. The adjusted R^2 values for all validation tests ranged from 0.985 to 0.935, indicating that all models predicted measurements close to the actual value when given the data used to initially train the model. 
 
-A few examples of Validation Plots are given here: 
+**A few examples of Validation Plots are given here: **
 
 **Temperature**
 
@@ -86,7 +86,12 @@ A few examples of Validation Plots are given here:
 ![plot_val_Hexfuco](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/8b52e235-181f-402d-a9b0-1096c8a288bf)
 
 
+***
+
 In order to test our model, we predicted estimates of each environmental parameter in the "test" subset of data. This is the 30% of data that was not used to train the model. A summary of model performance is shared in the table in the next section. Here are a few examples of linear regression plots showing the predicted environmental parameter vs the actual measure of the environmental parameter. 
+
+
+**Plots Showing Model Predictive Capabilities: **
 
 ![plot_rf_test_btl_temp](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/79537140-695f-4c3c-98f8-e30104f281a3)
 
@@ -97,6 +102,8 @@ In order to test our model, we predicted estimates of each environmental paramet
 ![plot_rf_test_NO3NO2](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/818c063f-e7dc-476f-b7ba-7505c1890eb0)
 
 
+## 6. Summary of Results 
+
 **Summary Table 1 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from the training validation (model validation) and from the model test (predictive power). The models with the best performance are shown first. **
 
  Showing the environmental parameters that generated a model with the highest predictive power (greater adjusted R^2 value) first. 
@@ -106,4 +113,4 @@ In order to test our model, we predicted estimates of each environmental paramet
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/6a69aea4-023b-4832-92bf-c6e65bbe188b)
 
-## 6. Summary of Results 
+
