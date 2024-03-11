@@ -78,6 +78,9 @@ Assessing the RF model run on validation data: actual observations vs model pred
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
 8. Create a second model based on the optimal parameter settings (line 167). 
+9. Re-train the optimized model.
+10. Re-run the model on the validation data.
+
 ### Potential Parameters to consider:
 1. Number of trees 'ntree' in R package randomForest --> feel it out with 100, 200...upto 500. 
 2. Number of edges 'n.edges' --> samething as 'n.tree', but different term in R package random
