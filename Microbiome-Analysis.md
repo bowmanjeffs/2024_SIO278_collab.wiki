@@ -1,9 +1,9 @@
-Data utilized are from:
+Data utilized were from:
 ### Baxter, N. T., Schmidt, A. W., Venkataraman, A., Kim, K. S., Waldron, C., & Schmidt, T. M. (2019). Dynamics of Human Gut Microbiota and Short-Chain Fatty Acids in Response to Dietary Interventions with Three Fermentable Fibers. mBio, 10(1), e02566-18. [https://doi.org/10.1128/mBio.02566-18](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6355990/)
 
 ## Download the data
-1. To download the data, you will need to download the SRA tool kit 
-2. Download the data from NCBI. Two separate files were downloaded from NCBI: 
+1. To download the data, you will need to download the SRA tool kit.  [SRA Toolkit Guide](https://www.ncbi.nlm.nih.gov/books/NBK242621/). 
+2. Download the data from NCBI. There should be two files: 
     1. Abundance table of 16S rRNA amplicon sequencing data
     2. Metadata
 
@@ -15,7 +15,7 @@ Packages used to read in data: readxl, tidyverse
 (Refer to "2024-01-30_merge_abundance_and_metadata.R")
 1. The ASV file was transposed so that sample names (or "Run") were the rows and the ASVs were the columns.
 2. The meta data did not require transposing.  
-3. A column was created containing the samples names, which we named "Run" in the both dataframes to merge the files by the sample names ("Run") into one dataframe (line 31).
+3. A column was created containing the samples names in the ASV file, in both dataframes to merge the files by the sample names into one dataframe (line 31).
 
 
 ## Data quality control 
@@ -25,15 +25,15 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 
 1. Remove NAs and NANs.
 2. The variables in the metadata were classified incorrectly, where numeric data was classified as character data.  All relevant variables and factors were re-formatted to reflect correct classification for downstream visualization and modeling. 
-3. Remove samples with low reads by setting a threshold that doesn't remove too many samples from the data set. We set our threshold to 4000 reads.
-4. Remove ASVs with low counts. We set our threshold to 10.
+3. Remove samples (rows) with low reads by setting a threshold that doesn't remove too many samples from the data set. We set our threshold to 4000 reads.
+4. Remove ASVs (columns) with low counts, the threshold is customarily set to 10.
 5. Separate data into two datasets for "before" and "during" treatment
 6. Histograms: Visualize data distribution for both of the datasets with each of the response variables:  butyrate, acetate and propionate.
 7. Visualize Data with ordination plots. 
 8. Extracted the MDS scores to create a dataframe (line 105).
 8. Plotted the MDS dataframe with ggplot2.
 
-### Data distribution for each response variable
+### Data distribution of each response variable
 
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c8426557-490e-4eb8-a029-c3520946ef90">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/edeb99b6-d87a-484a-bbf5-ab4fb9bd3574">
@@ -77,10 +77,10 @@ Assessing the RF model run on validation data: actual observations vs model pred
     1. Write a for loop to capture R^2 and mean squared error values for every combination of the parameter settings tested (line 121).
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
-8. Create a second model based on the optimal parameter settings. 
+8. Create a second model based on the optimal parameter settings (line 167). 
 ### Potential Parameters to consider:
 1. Number of trees 'ntree' in R package randomForest --> feel it out with 100, 200...upto 500. 
-2. Number of edges 'n.edges' --> samething as 'ntree', but different term in R package random
+2. Number of edges 'n.edges' --> samething as 'n.tree', but different term in R package random
 3. mtry --> how many times to try each
 4. Node size
 5. sampsize
