@@ -23,17 +23,17 @@ Packages used to read in data: readxl, tidyverse
 
 Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 
-1. Removed NAs and NANs.
+1. Remove NAs and NANs.
 2. The variables in the metadata were classified incorrectly, where numeric data was classified as character data.  All relevant variables and factors were re-formatted to reflect correct classification for downstream visualization and modeling. 
-3. Remove samples with low reads.  We set our threshold to 4000 reads with 'rowSums'.
-4. Remove ASVs with low totals. We set our threshold to 10, with 'colSums'.
+3. Remove samples with low reads by setting a threshold that doesn't remove too many samples from the data set. We set our threshold to 4000 reads.
+4. Remove ASVs with low counts. We set our threshold to 10.
 5. Separate data into two datasets for "before" and "during" treatment
 6. Histograms: Visualize data distribution for both of the datasets with each of the response variables:  butyrate, acetate and propionate.
-7. Visualize Data with ordination plots.  You can check the stress of the MDS with 'stressplot' 
-8. Extract the MDS scores to create a dataframe with 'mds$points' and 'cbind' with the relevant variables
-8. Plot the MDS results with ggplot2
+7. Visualize Data with ordination plots. 
+8. Extracted the MDS scores to create a dataframe (line 105).
+8. Plotted the MDS dataframe with ggplot2.
 
-### Histograms visualizing data distribution for each response variable
+### Data distribution for each response variable
 
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c8426557-490e-4eb8-a029-c3520946ef90">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/edeb99b6-d87a-484a-bbf5-ab4fb9bd3574">
@@ -70,7 +70,7 @@ RF model trained on training data (70% of the data): actual observations vs mode
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/28df354d-918a-4768-851c-651ba5f371db">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/9772f4ae-4eb3-4c69-96f0-c146cf7b2f45">
 
-Assessing the RF model run on validation data: actual observations vs model predictions (left), compared against a linear model of the validation data (right)
+Assessing the RF model run on validation data: actual observations vs model predictions (left), compare the predictions from the training data on the validation data (right)
 
 6. Establish performance metrics: Define the parameter space.  There are several parameters to consider (see below, "Potential Parameters to consider"). Using 'expand.grid' make a data frame with all of the settings and ranges to try (line 113). 
 7. Hypertune (this doesn't change the model that much, but it's standard practice)
