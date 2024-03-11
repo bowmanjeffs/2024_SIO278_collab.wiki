@@ -73,82 +73,38 @@ In order to validate our models function, we tested the models predictive capabi
 
 A few examples of Validation Plots are given here: 
 
+**Temperature **
 
+![plot_valbtl_temp](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/80112380-0411-49cf-9a13-8a7fbe8deeae)
 
+**Ratio of NO3:NO2**
+![plot_val_NO3NO2](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/f2b829aa-fddb-4b5c-b6a9-f8b1ab21c31f)
 
-
+**Pigment: 19’-hexanoyloxyfucoxanthin (HexFuco)**
+![plot_val_Hexfuco](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/8b52e235-181f-402d-a9b0-1096c8a288bf)
 
 
 In order to test our model, 
 
+![plot_rf_test_btl_temp](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/79537140-695f-4c3c-98f8-e30104f281a3)
+
+
+![plot_rf_test_Hexfuco](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/519f9438-30e9-47b7-98c0-252e5e87a537)
+
+
+![plot_rf_test_NO3NO2](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/818c063f-e7dc-476f-b7ba-7505c1890eb0)
 
 
 
-### Summary Table 1 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from model validation and from the model test (predictive power). The models with the best performance are shown first. 
+### Summary Table 1 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from the training validation (model validation) and from the model test (predictive power). The models with the best performance are shown first. 
 
  Showing the environmental parameters that generated a model with the highest predictive power (greater adjusted R^2 value) first. 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/6958c904-099c-4d1d-ac80-07cd5c8dbf90)
 
 
 
-Summary Table 2 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from model validation and from the model test (predictive power).
+### Summary Table 2 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from model validation and from the model test (predictive power).
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/6a69aea4-023b-4832-92bf-c6e65bbe188b)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Pivoting ASV data to match Environmental data labels 
-1. Make sample ID that matches environmental data to relative abundance of each ASV
-  
-2. Pivot the P2B data table so sample ID is matched with ASV relative abundance and ASV is the column title
-
-3. Combine reformatted data into final table
-
-4. Convert final table into **final csv**
-
-# Review and Quality Control of Environmental and ASV Data 
-
-Packages: library(dplyr) library(tidyr) library(vegan) library(ggplot2)
-
-1. read in data **(final csv)**
-
-2. Find any extreme outliers found in the environmental parameters 
-
-3. Use histograms to visualize the data via forloop
-
-4. Remove only zero values
-
-5. Download the final dataframe without NA or zero value samples 
-
-
-
-
-
-
-  
