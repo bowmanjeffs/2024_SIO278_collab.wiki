@@ -1,4 +1,4 @@
-**Model Analysis of 18s Plumes and Blooms data from years 2011-2014**
+#Model Analysis of 18s Plumes and Blooms data from years 2011-2014
 
 ***
 
