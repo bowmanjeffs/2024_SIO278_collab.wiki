@@ -15,7 +15,7 @@ Microbial eukaryote diversity and composition: https://dex.edirepository.org/dex
 Phytoplankton oceanographic & pigment data: https://dex.edirepository.org/dex/profile/458
 
 ***
-##2. Data Wrangling
+## 2. Data Wrangling
 In order to predict environmental conditions from 18S community diversity, we merged the environmental dataset with the 18S ASV sequence dataset by sample date, location, and depth. You can find the code we used to merge datasets be accessing this script: 
 
 
