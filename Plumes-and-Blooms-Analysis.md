@@ -4,7 +4,7 @@ The goal of this project is to take a supervised machine learning approach to as
 
 ***
 
-## **1. Downloading the PnB 18s and environmental data from 2011-2014**
+## 1. Downloading the PnB 18s and environmental data from 2011-2014
 
 You can find the data associated with this analysis on the **EDI Data Portal** which can be accessed through the following links:
 
@@ -13,13 +13,13 @@ Microbial eukaryote diversity and composition: https://dex.edirepository.org/dex
 Phytoplankton oceanographic & pigment data: https://dex.edirepository.org/dex/profile/458
 
 ***
-## **2. Data Wrangling**
+##2. Data Wrangling
 In order to predict environmental conditions from 18S community diversity, we merged the environmental dataset with the 18S ASV sequence dataset by sample date, location, and depth. You can find the code we used to merge datasets be accessing this script: 
 
 
 ***
 
-## **3. Data Quality Control **
+## 3. Data Quality Control 
 
 Next, we examined the various environmental parameters for any extreme outliers. To do this, we plotted the frequency distribution of quantitative measurements for each parameter. A few examples include temperature, phosphate, particulate organic nitrogen (PON), Phaeophorbide, monovinyl chlorophyll-a. These are just a few examples of the ~50 parameters measured during the Plumes and Blooms cruises. Each of the ~50 parameters were used to develop a model in the following section. 
 
@@ -61,19 +61,19 @@ The general steps included:
 Data appeared to be in good order, leading us to the next step: 
 ***
 
-## **4. Running the Model **
+## 4. Running the Model 
 
 We use a a supervised learning algorithm called a Random Forest Regression to develop our models. The first step involved partitioning our data into a training and testing subsets. We split the data into the two groups: 70% was used to train the model, and 30% was used to test the models predictive capabilities. The goal of this model is to use the relative abundance of the various ASV sequences detected in seawater sample to accurately predict an environmental parameter of interest given the relative abundance of different eukaryotic community members based on 18S ASV data. 
 
 ***
 
-## **5. Validating and Testing the Model **
+## 5. Validating and Testing the Model 
 
 In order to validate our models function, we tested the models predictive capabilities by re-feeding the model the 70% subset of data that was initially used to train it. We expect that the predicted measurement should be close to the real measurement. To examine the performance of the model, we plotted predicted vs actual measure and ran a linear model to acquire the adjusted R^2 value. The adjusted R^2 values for all validation tests ranged from 0.985 to 0.935, indicating that all models predicted measurements close to the actual value when given the data used to initially train the model. 
 
 A few examples of Validation Plots are given here: 
 
-**Temperature **
+**Temperature**
 
 ![plot_valbtl_temp](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/80112380-0411-49cf-9a13-8a7fbe8deeae)
 
