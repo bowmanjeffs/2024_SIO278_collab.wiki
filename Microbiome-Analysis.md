@@ -70,7 +70,7 @@ RF model trained on training data (70% of the data): actual observations vs mode
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/28df354d-918a-4768-851c-651ba5f371db">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/9772f4ae-4eb3-4c69-96f0-c146cf7b2f45">
 
-Assessing the RF model run on validation data: actual observations vs model predictions (left), compare the predictions from the training data on the validation data (right)
+Assessing the RF model run on validation data: Model trained on training data, actual observations vs model predictions (left), compared to the how the trained model worked on the validation data (right)
 
 6. Establish performance metrics: Define the parameter space.  There are several parameters to consider (see below, "Potential Parameters to consider"). Using 'expand.grid' make a data frame with all of the settings and ranges to try (line 113). 
 7. Hypertune (this doesn't change the model that much, but it's standard practice)
