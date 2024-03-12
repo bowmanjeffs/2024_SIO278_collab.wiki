@@ -2,7 +2,7 @@
 
 This Random Forest Model is based on data from the 2019 Kellogg et. al paper [Strong Seasonality in Arctic Estuarine Microbial Food Webs](https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2019.02628/full)
 
-First we pulled ASVs from ___ and metadata from ____
+First we pulled ASVs from [BLE LTER ASVs](https://trace.ncbi.nlm.nih.gov/Traces/index.html?view=run_browser&acc=SRR8838028&display=metadata) and metadata from [Arctic lagoons YSI and Biota stable isotopes](https://arcticdata.io/catalog/view/doi%3A10.18739%2FA29C6S18V)
 
 
 [ASVs](https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_ASVs.csv.gz) file called "BLE_ASVs.csv.gz"
@@ -43,13 +43,30 @@ Stressplot:
 The stress plot is used to visualize the stress values associated with different solutions from an ordination method, such as NMDS. This will access the goodness-of-fit for the ordination 
 
 
-After the data was validated, we developed the training data and developed our RF Model. This included us excluding all dependent variables that weren't of interest. One issue that arose was that we had to separate our metadata into 16s and 18s to separate eukaryotes from prokaryotes and omitted the NAs.
+After the data was validated, we developed the training data and developed our RF Model. This included us excluding all dependent variables that weren't of interest and testing error (figure below). One issue that arose was that we had to separate our metadata into 16s and 18s to separate eukaryotes from prokaryotes and omitted the NAs.
+
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/Screenshot%202024-03-11%20at%206.05.23%20PM.png"  height="348" width="348" >
 
 From here we made our first RF regression attempt using the randomForest, caret, e1071, and dplyr. The model is made by converting community structure data to relative abundance and then dividng each row by the sum of rows, assigning to a vector of the ASV counts, and relating that to relative abundance. Data was partitioned into 70% training and 30% test.
+18s salinity training model:
+
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/18s%20salinity%20training.png"  height="348" width="348" >
+
+18s salinity validation model:
+
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/18s%20validation.png"  height="348" width="348" >
+
+16s salinity training model:
+
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/16s%20salinity%20training.png"  height="348" width="348" >
+
+16s salinity validation model:
+
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/16s%20validation.png"  height="348" width="348" >
 
 One issue that occurred was the sample size being to large. to reduce the stack overflow error we halved our data. Next we predicted the dependent variable in the validation set and the training set to make a vector that has the salinity valures that were predicted in the random forest model.
 
 
 
-<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/Screenshot%202024-03-11%20at%206.05.23%20PM.png"  height="348" width="348" >
+
 
