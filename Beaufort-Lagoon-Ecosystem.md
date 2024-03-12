@@ -40,6 +40,16 @@ Stressplot:
 
 <img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/stress.png"  height="348" width="348" >
 
-The stress plot is used to visualize the stress values associated with different solutions from an ordination method, such as NMDS. This will accesss the goodness-of-fit for the ordination 
+The stress plot is used to visualize the stress values associated with different solutions from an ordination method, such as NMDS. This will access the goodness-of-fit for the ordination 
 
+
+After the data was validated, we developed the training data and developed our RF Model. This included us excluding all dependent variables that weren't of interest. One issue that arose was that we had to separate our metadata into 16s and 18s to separate eukaryotes from prokaryotes and omitted the NAs.
+
+From here we made our first RF regression attempt using the randomForest, caret, e1071, and dplyr. The model is made by converting community structure data to relative abundance and then dividng each row by the sum of rows, assigning to a vector of the ASV counts, and relating that to relative abundance. Data was partitioned into 70% training and 30% test.
+
+One issue that occurred was the sample size being to large. to reduce the stack overflow error we halved our data. Next we predicted the dependent variable in the validation set and the training set to make a vector that has the salinity valures that were predicted in the random forest model.
+
+
+
+<img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/Screenshot%202024-03-11%20at%206.05.23%20PM.png"  height="348" width="348" >
 
