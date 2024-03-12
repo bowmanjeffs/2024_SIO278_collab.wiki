@@ -43,16 +43,13 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/97360849-93f5-434e-90f9-8b230d7396c4">
 
 ### Ordination Plots
-<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/5827e8ff-870c-4411-936b-081dc36afc23">
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/f2a62263-8134-4cd3-beed-59bc3cde7fdd)
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/e521a0cf-05a4-4ad0-95d7-ac23fdf91d9b)
-
-
 
 Stressplot of short chain fatty acid (SCFA) dis(similarity) matrix indicating goodness-of-fit (left), MDS ordination of SCFA data (right). 
 
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/8d9b1d35-fb2c-438c-8b87-9c524874b78b">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/27125ad7-87f0-430c-9ac0-f11edbcd74ee">
-<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/ef630d03-5763-4c2a-a9d4-91bc9cf0f484">
 
 Stressplot of ASVs dis(similarity) matrix (left), MDS ordination of ASV data (left)
 
