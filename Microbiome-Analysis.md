@@ -58,7 +58,7 @@ Stressplot of ASVs dis(similarity) matrix (left), MDS ordination of ASV data (le
 Additional packages used:  Boruta, ranger   
 (Refer to the code in "2024-02-13_microbiome_RF.R")
 
-1. Split the data into training:validation, 70:30 (line 50).
+1. Split the data into training:validation, 80:20 (line 50).
 2. Set up data for modeling: We used Boruta to determine which ASV predictors produce worse output than a randomized version of themselves and use/keep only the ASVs that Boruta has determined to be decent predictors (line 58).
 3. Trained null model (line 79). 
 
