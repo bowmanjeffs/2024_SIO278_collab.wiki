@@ -82,10 +82,8 @@ In order to validate our models function, we tested the models predictive capabi
 **Ratio of NO3:NO2**
 ![plot_val_NO3NO2](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/f2b829aa-fddb-4b5c-b6a9-f8b1ab21c31f)
 
-**Pigment: 19’-hexanoyloxyfucoxanthin (HexFuco)**
-![plot_val_Hexfuco](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/8b52e235-181f-402d-a9b0-1096c8a288bf)
-
-
+**Pigment: 19’-butanoyloxyfucoxanthin (ButFuco)**
+![plot_val_Butfuco](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/3c7071f9-9235-4fd3-a33a-54b297f740ad)
 ***
 
 In order to test our model, we predicted estimates of each environmental parameter in the "test" subset of data. This is the 30% of data that was not used to train the model. A summary of model performance is shared in the table in the next section. Here are a few examples of linear regression plots showing the predicted environmental parameter vs the actual measure of the environmental parameter. 
@@ -96,10 +94,10 @@ In order to test our model, we predicted estimates of each environmental paramet
 ![plot_rf_test_btl_temp](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/79537140-695f-4c3c-98f8-e30104f281a3)
 
 
-![plot_rf_test_Hexfuco](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/519f9438-30e9-47b7-98c0-252e5e87a537)
-
-
 ![plot_rf_test_NO3NO2](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/818c063f-e7dc-476f-b7ba-7505c1890eb0)
+
+
+![plot_rf_test_Butfuco](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/a9619a00-6078-4890-9fbf-b5e756c9b363)
 
 
 ## 6. Summary of Results 
