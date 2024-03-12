@@ -64,8 +64,10 @@ From here we made our first RF regression attempt using the randomForest, caret,
 
 <img src="https://github.com/bowmanjeffs/2024_SIO278_collab/blob/main/BLE/BLE_images/16s%20validation.png"  height="348" width="348" >
 
-One issue that occurred was the sample size being to large. to reduce the stack overflow error we halved our data. Next we predicted the dependent variable in the validation set and the training set to make a vector that has the salinity valures that were predicted in the random forest model.
+One issue that occurred was the sample size being too large. to reduce the stack overflow error we halved our data. Next, we predicted the dependent variable in the validation set and the training set to make a vector that has the salinity values that were predicted in the random forest model.
 
+
+Lastly, We hypertuned our model. We took the trained data measured and adjusted it for the most optimized number of trees in the forest and the depth of those trees. this produced a figure as well as the out of bag (OOB) score.
 
 
 
