@@ -26,12 +26,12 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 1. Remove NAs and NANs.
 2. The variables in the metadata were classified incorrectly, where numeric data was classified as character data.  All relevant variables and factors were re-formatted to reflect correct classification for downstream visualization and modeling. 
 3. Remove samples (rows) with low reads by setting a threshold that doesn't remove too many samples from the data set. We set our threshold to 4000 reads.
-4. Remove ASVs (columns) with low counts, the threshold is customarily set to 10.
-5. Separate data into two datasets for "before" and "during" treatment
+4. Separate data into two datasets for "before" and "during" treatment
+5. Remove ASVs (columns) with low counts, the threshold is customarily set to 10.
 6. Histograms: Visualize data distribution for both of the datasets with each of the response variables:  butyrate, acetate and propionate.
 7. Visualize Data with ordination plots. 
 8. Extract the MDS scores to create a dataframe (line 105).
-8. Plot the MDS dataframe with ggplot2.
+9. Plot the MDS dataframe with ggplot2.
 
 ### Data distribution of each response variable
 
@@ -80,7 +80,7 @@ Hypertune (this doesn't change the model that much, but it's standard practice)
 7.  Create a second model based on the optimal parameter settings (line 167). 
 8.  Re-train the optimized model.
 9.  Re-run the model on the validation data.
-10. Modelled the difference of the before and during data.
+
 
 ### Potential Parameters to consider:
 1. Number of trees 'ntree' in R package randomForest --> feel it out with 100, 200...upto 500. 
@@ -133,7 +133,11 @@ model 2: Hypertuned model retrained on training data
 
 model 3: Hypertuned, trained and applied to the whole during dataset
 
-### Butyrate Difference (during - before)
+## Butyrate Difference (during - before)
+1. Created new columns of the difference in SCFA concentrations from the 'before' and 'during' treatment datasets (lines 30 - 61)
+2. Split the data into training:validation, 70:30
+3. Follow steps 2 - 9 under "Random Forest Modeling"
+
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/627fa9f3-8d9a-4c7d-aa62-216bb9ccbbd0)
 
