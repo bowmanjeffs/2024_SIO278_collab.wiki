@@ -62,13 +62,13 @@ Additional packages used:  Boruta, ranger
 1. Split the data into training:validation, 70:30 (line 50).
 2. Set up data for modeling: We used Boruta to determine which ASV predictors produce worse output than a randomized version of themselves and use/keep only the ASVs that Boruta has determined to be decent predictors (line 58).
 3. Trained null model (line 79). 
-<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/da263109-94f5-493b-b59d-8e3da99843fd">
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/cbab7142-8e96-4b86-a648-bb31eb4b3df5)
 
 RF model trained on training data (70% of the data): actual observations vs model predictions
 
 4. Calculated the root mean squared error (RMSE)of the model (line 82). This told us the accuracy of the model when used on data that it hasn't been trained on.  
 5. Predicted validation data (line 90): Here, we assessed the model on validation data
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/cbab7142-8e96-4b86-a648-bb31eb4b3df5)
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/8b8a07ee-88dc-4894-988a-0de6572d8f7e)
 
 Assessed the RF model by running on validation data
 
