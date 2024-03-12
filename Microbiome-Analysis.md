@@ -2,8 +2,8 @@ Data utilized were from:
 ### Baxter, N. T., Schmidt, A. W., Venkataraman, A., Kim, K. S., Waldron, C., & Schmidt, T. M. (2019). Dynamics of Human Gut Microbiota and Short-Chain Fatty Acids in Response to Dietary Interventions with Three Fermentable Fibers. mBio, 10(1), e02566-18. [https://doi.org/10.1128/mBio.02566-18](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6355990/)
 
 ## Download the data
-1. To download the data, you will need to download the SRA tool kit.  [SRA Toolkit Guide](https://www.ncbi.nlm.nih.gov/books/NBK242621/). 
-2. Download the data from NCBI. There should be two files: 
+1. To download the data, we downloaded the SRA tool kit.  [SRA Toolkit Guide](https://www.ncbi.nlm.nih.gov/books/NBK242621/). 
+2. Downloaded the data from NCBI. There should be two files: 
     1. Abundance table of 16S rRNA amplicon sequencing data
     2. Metadata
 
@@ -23,15 +23,15 @@ Packages used to read in data: readxl, tidyverse
 
 Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 
-1. Remove NAs and NANs.
+1. Removed NAs and NANs.
 2. The variables in the metadata were classified incorrectly, where numeric data was classified as character data.  All relevant variables and factors were re-formatted to reflect correct classification for downstream visualization and modeling. 
-3. Remove samples (rows) with low reads by setting a threshold that doesn't remove too many samples from the data set. We set our threshold to 4000 reads.
-4. Separate data into two datasets for "before" and "during" treatment
-5. Remove ASVs (columns) with low counts, the threshold is customarily set to 10.
-6. Histograms: Visualize data distribution for both of the datasets with each of the response variables:  butyrate, acetate and propionate.
-7. Visualize Data with ordination plots. 
-8. Extract the MDS scores to create a dataframe (line 105).
-9. Plot the MDS dataframe with ggplot2.
+3. Removed samples (rows) with low reads by setting a threshold that doesn't remove too many samples from the data set. We set our threshold to 4000 reads.
+4. Separated data into two datasets for "before" and "during" treatment
+5. Removed ASVs (columns) with low counts, the threshold was set to 10.
+6. Histograms: Visualized data distribution for both of the datasets with each of the response variables:  butyrate, acetate and propionate.
+7. Visualized Data with ordination plots. 
+8. Extracted the MDS scores to create a dataframe (line 105).
+9. Plotted the MDS dataframe with ggplot2. 
 
 ### Data distribution of each response variable
 
@@ -46,7 +46,7 @@ Packages used: dplyr, ggplot2, tidyverse, lubridate, plotly, patchwork, goeveg
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/5827e8ff-870c-4411-936b-081dc36afc23">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/27125ad7-87f0-430c-9ac0-f11edbcd74ee">
 
-Stressplot of short chain fatty acid (SCFA) dis(similarity) matrix (left), MDS ordination of SCFA data (right). 
+Stressplot of short chain fatty acid (SCFA) dis(similarity) matrix indicating goodness-of-fit (left), MDS ordination of SCFA data (right). 
 
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/8d9b1d35-fb2c-438c-8b87-9c524874b78b">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/ef630d03-5763-4c2a-a9d4-91bc9cf0f484">
@@ -60,26 +60,24 @@ Additional packages used:  Boruta, ranger
 
 1. Split the data into training:validation, 70:30 (line 50).
 2. Set up data for modeling: We used Boruta to determine which ASV predictors produce worse output than a randomized version of themselves and use/keep only the ASVs that Boruta has determined to be decent predictors (line 58).
-3. Train null model (line 79). 
+3. Trained null model (line 79). 
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/da263109-94f5-493b-b59d-8e3da99843fd">
 
 RF model trained on training data (70% of the data): actual observations vs model predictions
 
-4. Calculate the root mean squared error (RMSE)of the model (line 82). This tells you the accuracy of the model when used on data that it hasn't been trained on.  
-5. Predict validation data (line 90): Assessing the model on validation data
+4. Calculated the root mean squared error (RMSE)of the model (line 82). This told us the accuracy of the model when used on data that it hasn't been trained on.  
+5. Predicted validation data (line 90): Here, we assessed the model on validation data
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/28df354d-918a-4768-851c-651ba5f371db">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/9772f4ae-4eb3-4c69-96f0-c146cf7b2f45">
 
-Assessing the RF model by running on validation data: Model trained on training data, actual observations vs model predictions (left), Trained model used to predict the validation data (right)
+Assessed the RF model by running on validation data: Model trained on training data, actual observations vs model predictions (left), Trained model used to predict the validation data (right)
 
-6. Hypertune the model to establish optimal performance metrics: Define the parameter space.  There are several parameters to consider (see below, "Potential Parameters to consider"). Using 'expand.grid' make a data frame with all of the settings and ranges to try (line 113). 
-Hypertune (this doesn't change the model that much, but it's standard practice)
-    1. Write a for loop to capture R^2 and RMSE values for every combination of the parameter settings tested (line 121).
-    2. Create a data frame of the parameter combinations and then find the best model.
-    3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
-7.  Create a second model based on the optimal parameter settings (line 167). 
-8.  Re-train the optimized model.
-9.  Re-run the model on the validation data.
+6. Hypertuned the model to establish optimal performance metrics (this didn't change the model's performance that much): Define the parameter space.  There were several parameters to consider (see below, "Potential Parameters to consider"). Using 'expand.grid' make a data frame with all of the settings and ranges to try (line 113). 
+    1. For loop was written to capture and save R^2 and RMSE values for every combination of the parameter settings tested, from which a dataframe was created of the parameter combinations (starting on line 121).
+
+7.  Created a second model based on the optimal parameter settings (line 167). 
+8.  Re-trained the optimized model.
+9.  Re-ran the model on the validation data.
 
 
 ### Potential Parameters to consider:
