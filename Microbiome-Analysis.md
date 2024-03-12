@@ -65,7 +65,7 @@ Additional packages used:  Boruta, ranger
 
 RF model trained on training data (70% of the data): actual observations vs model predictions
 
-4. Calculate the root square mean error (RSME)of the model (line 82). This tells you the accuracy of the model when used on data that it hasn't been trained on.  
+4. Calculate the root mean squared error (RMSE)of the model (line 82). This tells you the accuracy of the model when used on data that it hasn't been trained on.  
 5. Predict validation data (line 90): Assessing the model on validation data
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/28df354d-918a-4768-851c-651ba5f371db">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/9772f4ae-4eb3-4c69-96f0-c146cf7b2f45">
@@ -74,7 +74,7 @@ Assessing the RF model by running on validation data: Model trained on training 
 
 6. Hypertune the model to establish optimal performance metrics: Define the parameter space.  There are several parameters to consider (see below, "Potential Parameters to consider"). Using 'expand.grid' make a data frame with all of the settings and ranges to try (line 113). 
 Hypertune (this doesn't change the model that much, but it's standard practice)
-    1. Write a for loop to capture R^2 and RSME values for every combination of the parameter settings tested (line 121).
+    1. Write a for loop to capture R^2 and RMSE values for every combination of the parameter settings tested (line 121).
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
 7.  Create a second model based on the optimal parameter settings (line 167). 
