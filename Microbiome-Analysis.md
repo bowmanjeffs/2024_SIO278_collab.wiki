@@ -69,7 +69,7 @@ RF model trained on training data (70% of the data): actual observations vs mode
 4. Calculated the root mean squared error (RMSE)of the model (line 82). This told us the accuracy of the model when used on data that it hasn't been trained on.  
 5. Predicted validation data (line 90): Here, we assessed the model on validation data
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/28df354d-918a-4768-851c-651ba5f371db">
-<img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/9772f4ae-4eb3-4c69-96f0-c146cf7b2f45">
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/611b0b66-24f0-4a09-8e79-450a6812fce9)
 
 Assessed the RF model by running on validation data: Model trained on training data, actual observations vs model predictions (left), Trained model used to predict the validation data (right)
 
