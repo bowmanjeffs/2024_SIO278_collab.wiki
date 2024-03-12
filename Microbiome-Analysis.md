@@ -72,15 +72,14 @@ RF model trained on training data (70% of the data): actual observations vs mode
 
 Assessed the RF model by running on validation data
 
-6. Hypertuned the model to establish optimal performance metrics (this didn't change the model's performance that much): Define the parameter space.  There were several parameters to consider (see below, "Potential Parameters to consider"). Using 'expand.grid' make a data frame with all of the settings and ranges to try (line 113). 
-    1. For loop was written to capture and save R^2 and RMSE values for every combination of the parameter settings tested, from which a dataframe was created of the parameter combinations (starting on line 121).
-
+6. Hypertuned the model to establish optimal performance metrics (this didn't change the model's performance that much): We defined the parameter space.  There were several parameters to consider (see section below, "Parameters used"). Using 'expand.grid' made a data frame with all of the settings and ranges to try (line 113). 
+    1. For loop was written to capture and save R^2 and RMSE values for every combination of the parameter settings tested, and a dataframe was created (starting on line 121).
 7.  Created a second model based on the optimal parameter settings (line 167). 
 8.  Re-trained the optimized model.
 9.  Re-ran the model on the validation data.
 
 
-### Parameters we considered (line 175):
+### Parameters used (line 175):
 1. Number of edges 'n.edges' --> samething as 'n.tree' in R package random
 2. mtry --> how many times to try each
 3. Node size
