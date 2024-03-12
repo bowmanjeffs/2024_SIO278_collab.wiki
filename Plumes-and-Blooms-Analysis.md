@@ -79,7 +79,7 @@ In order to validate our models function, we tested the models predictive capabi
 
 ![plot_valbtl_temp](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/80112380-0411-49cf-9a13-8a7fbe8deeae)
 
-**Ratio of NO3:NO2**
+**Ratio of NO3+NO2**
 ![plot_val_NO3NO2](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/f2b829aa-fddb-4b5c-b6a9-f8b1ab21c31f)
 
 **Pigment: 19’-butanoyloxyfucoxanthin (ButFuco)**
@@ -106,7 +106,7 @@ In order to test our model, we predicted estimates of each environmental paramet
 
  Showing the environmental parameters that generated a model with the highest predictive power (greater adjusted R^2 value) first. 
 
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/1b4ad1bf-bf6f-4b6c-9437-49e062295d12)
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/c1f3008b-0dd1-4a03-9807-cb3453dc40e2)
 
 **Summary Table 2 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from model validation and from the model test (predictive power).**
 
