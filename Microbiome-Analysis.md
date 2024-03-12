@@ -62,6 +62,7 @@ Additional packages used:  Boruta, ranger
 1. Split the data into training:validation, 70:30 (line 50).
 2. Set up data for modeling: We used Boruta to determine which ASV predictors produce worse output than a randomized version of themselves and use/keep only the ASVs that Boruta has determined to be decent predictors (line 58).
 3. Trained null model (line 79). 
+
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/cbab7142-8e96-4b86-a648-bb31eb4b3df5)
 
 RF model trained on training data (70% of the data): actual observations vs model predictions
