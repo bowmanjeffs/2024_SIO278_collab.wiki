@@ -3,7 +3,7 @@ Data utilized were from:
 
 ## Download the data
 1. To download the data, we downloaded the SRA tool kit.  [SRA Toolkit Guide](https://www.ncbi.nlm.nih.gov/books/NBK242621/). 
-2. Downloaded the data from NCBI. There should be two files: 
+2. Downloaded the data from NCBI. There were two files: 
     1. Abundance table of 16S rRNA amplicon sequencing data
     2. Metadata
 
