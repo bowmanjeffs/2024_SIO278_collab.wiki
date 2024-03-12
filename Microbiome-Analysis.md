@@ -80,7 +80,7 @@ Hypertune (this doesn't change the model that much, but it's standard practice)
 7.  Create a second model based on the optimal parameter settings (line 167). 
 8.  Re-train the optimized model.
 9.  Re-run the model on the validation data.
-10. 
+10. Modelled the difference of the before and during data.
 
 ### Potential Parameters to consider:
 1. Number of trees 'ntree' in R package randomForest --> feel it out with 100, 200...upto 500. 
