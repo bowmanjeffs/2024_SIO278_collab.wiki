@@ -131,7 +131,7 @@ model 2: Hypertuned model retrained on training data
 model 3: Hypertuned, trained and applied to the whole during dataset
 
 ## Butyrate Difference (during - before)
-1. Created a new columns in the asv.meta.df containing the difference in SCFA (butyrate, acetate and propionate) concentrations from the 'before' and 'during' treatment datasets (lines 30 - 61). 
+1. Created new columns in the asv.meta.df containing the difference in SCFA (butyrate, acetate and propionate) concentrations from the 'before' and 'during' treatment datasets (lines 30 - 61). 
 2. Split the data into training:validation, 70:30
 3. Followed steps 2 - 9 under "Random Forest Modeling" section above.
 
