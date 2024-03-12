@@ -11,7 +11,7 @@ Data utilized were from:
 Packages used to read in data: readxl, tidyverse
 
 
-## Merge ASV abundance table with metadata  
+## Data Wrangling 
 (Refer to "2024-01-30_merge_abundance_and_metadata.R")
 1. The ASV file was transposed so that sample names (or "Run") were the rows and the ASVs were the columns.
 2. The meta data did not require transposing.  
