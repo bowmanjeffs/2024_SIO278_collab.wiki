@@ -80,13 +80,12 @@ Assessed the RF model by running on validation data: Model trained on training d
 9.  Re-ran the model on the validation data.
 
 
-### Potential Parameters to consider:
-1. Number of trees 'ntree' in R package randomForest --> feel it out with 100, 200...upto 500. 
-2. Number of edges 'n.edges' --> samething as 'n.tree', but different term in R package random
-3. mtry --> how many times to try each
-4. Node size
-5. sampsize
-6. OOB RMSE
+### Parameters we considered (line 175):
+1. Number of edges 'n.edges' --> samething as 'n.tree' in R package random
+2. mtry --> how many times to try each
+3. Node size
+4. sampsize
+5. OOB RMSE
 
 
 ## Model results 
