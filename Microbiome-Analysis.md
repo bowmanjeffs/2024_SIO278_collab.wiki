@@ -138,11 +138,11 @@ model 3: Hypertuned, trained and applied to the whole during dataset
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/627fa9f3-8d9a-4c7d-aa62-216bb9ccbbd0)
 
-Butyrate difference model 1:  Difference of during - before, RMSE 7.54
+Butyrate difference model 1:  Difference of during - before, RMSE: 7.54
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c4afec3f-2c47-4945-a1b5-5f147da6755e)
 
-Butyrate difference model 3 (hypertuned trained model, run on the entire dataset), RMSE 4.82
+Butyrate difference model 3 (hypertuned trained model, run on the entire dataset), RMSE: 4.82
 
 
 
