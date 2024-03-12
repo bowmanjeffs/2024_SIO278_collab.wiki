@@ -3,8 +3,7 @@ Random Forest models were built from data provided by:
 
 Here are the steps we took to build our models:
 ## Download the data
-1. To download the data, we downloaded the SRA tool kit.  [SRA Toolkit Guide](https://www.ncbi.nlm.nih.gov/books/NBK242621/). 
-2. Downloaded the data from NCBI. There were two files: 
+To download the data, we downloaded the SRA tool kit.  [SRA Toolkit Guide](https://www.ncbi.nlm.nih.gov/books/NBK242621/). We downloaded  two files from NCBI: 
     1. Abundance table of 16S rRNA amplicon sequencing data
     2. Metadata
 
