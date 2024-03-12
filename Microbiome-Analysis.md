@@ -65,21 +65,22 @@ Additional packages used:  Boruta, ranger
 
 RF model trained on training data (70% of the data): actual observations vs model predictions
 
-4. Calculate the square root of the mean squared error of the model (line 82). This tells you the accuracy of the model when used on data that it hasn't been trained on.  
+4. Calculate the root square mean error (RSME)of the model (line 82). This tells you the accuracy of the model when used on data that it hasn't been trained on.  
 5. Predict validation data (line 90): Assessing the model on validation data
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/28df354d-918a-4768-851c-651ba5f371db">
 <img width="381" alt="image" src="https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/9772f4ae-4eb3-4c69-96f0-c146cf7b2f45">
 
-Assessing the RF model by running on validation data: Model trained on training data, actual observations vs model predictions (left), compared to the how the trained model worked on the validation data (right)
+Assessing the RF model by running on validation data: Model trained on training data, actual observations vs model predictions (left), Trained model used to predict the validation data (right)
 
-6. Establish performance metrics: Define the parameter space.  There are several parameters to consider (see below, "Potential Parameters to consider"). Using 'expand.grid' make a data frame with all of the settings and ranges to try (line 113). 
-7. Hypertune (this doesn't change the model that much, but it's standard practice)
-    1. Write a for loop to capture R^2 and mean squared error values for every combination of the parameter settings tested (line 121).
+6. Hypertune the model to establish optimal performance metrics: Define the parameter space.  There are several parameters to consider (see below, "Potential Parameters to consider"). Using 'expand.grid' make a data frame with all of the settings and ranges to try (line 113). 
+Hypertune (this doesn't change the model that much, but it's standard practice)
+    1. Write a for loop to capture R^2 and RSME values for every combination of the parameter settings tested (line 121).
     2. Create a data frame of the parameter combinations and then find the best model.
     3. Iterate, use validation data to assess model performance, save metrics (the loop will add the values to the data frame each time you run the model.
-8. Create a second model based on the optimal parameter settings (line 167). 
-9. Re-train the optimized model.
-10. Re-run the model on the validation data.
+7.  Create a second model based on the optimal parameter settings (line 167). 
+8.  Re-train the optimized model.
+9.  Re-run the model on the validation data.
+10. 
 
 ### Potential Parameters to consider:
 1. Number of trees 'ntree' in R package randomForest --> feel it out with 100, 200...upto 500. 
@@ -90,7 +91,9 @@ Assessing the RF model by running on validation data: Model trained on training 
 6. OOB RMSE
 
 
-### Model results 
+## Model results 
+
+### Butyrate
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/04fa5d87-dde2-41ef-988c-9e82e60d841c)
 
 Butyrate model 1:  Original null model (with unoptimized parameters) applied to validation data
@@ -101,7 +104,7 @@ Butyrate model 2:  Hypertuned model (optimized parameters) trained on training d
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3f8fd9b4-0cc5-4e2c-83ed-762806f954a4)
 
-Butyrate model 3:  Hypertuned model, trained and applied to the entire dataset 
+Butyrate model 3:  Hypertuned model, trained and applied to the whole during dataset 
 
 ### Acetate
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c689c324-3dc7-4fc7-8f0b-07b9a286c108)
@@ -114,7 +117,7 @@ model 2:  Hypertuned model trained on training data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/17aa394c-ad99-421e-a1fd-9f794e6fb419)
 
-model 3:  Hypertuned, trained and applied to the entire dataset
+model 3:  Hypertuned, trained and applied to the whole during dataset
 
 ### Propionate
 
@@ -128,8 +131,14 @@ model 2: Hypertuned model retrained on training data
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/89261b6f-1dff-4b04-80cc-b6517deedc04)
 
-model 3: Hypertuned, trained and applied to the entire dataset
+model 3: Hypertuned, trained and applied to the whole during dataset
 
+### Butyrate Difference (during - before)
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/627fa9f3-8d9a-4c7d-aa62-216bb9ccbbd0)
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c4afec3f-2c47-4945-a1b5-5f147da6755e)
+
+Butyrate model 1:  Difference of during - before, RMSE 7.54 (left);  Butyrate model 3 (hypertuned and trained, run on the entire dataset), RMSE 4.82 (right)
 
 
 
