@@ -107,10 +107,11 @@ In order to test our model, we predicted estimates of each environmental paramet
 **Summary Table 1 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from the training validation (model validation) and from the model test (predictive power). The models with the best performance are shown first. **
 
  Showing the environmental parameters that generated a model with the highest predictive power (greater adjusted R^2 value) first. 
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/6958c904-099c-4d1d-ac80-07cd5c8dbf90)
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/a1c4af95-351f-4565-9879-6e12877cc328)
 
 **Summary Table 2 of 2: Indicates the environmental variable of interest, with it's adjusted R^2 value from model validation and from the model test (predictive power).**
 
-![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/6a69aea4-023b-4832-92bf-c6e65bbe188b)
+
+![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/158105494/ddf37f97-9a73-4e4a-a017-67a4066fd126)
 
 
