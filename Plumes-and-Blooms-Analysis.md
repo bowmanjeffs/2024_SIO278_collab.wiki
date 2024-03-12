@@ -4,6 +4,8 @@ The goal of this project is to take a supervised machine learning approach to as
 
 The following sections provide an overview of our analysis. 
 
+You can learn more about this program through the following link: https://www.oceancolor.ucsb.edu/plumes_and_blooms/
+
 ***
 
 ## 1. Downloading the PnB 18s and environmental data from 2011-2014
