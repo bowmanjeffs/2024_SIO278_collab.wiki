@@ -96,7 +96,7 @@ Hypertune (this doesn't change the model that much, but it's standard practice)
 ### Butyrate
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/04fa5d87-dde2-41ef-988c-9e82e60d841c)
 
-Butyrate model 1:  Original null model (with unoptimized parameters) applied to validation data
+Butyrate model 1:  Original null model (with unoptimized parameters) applied to validation data, RMSE = 9.40
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/6c17b9e0-0735-48f8-811e-2fbc3673bfd3)
 
@@ -104,7 +104,7 @@ Butyrate model 2:  Hypertuned model (optimized parameters) trained on training d
 
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/3f8fd9b4-0cc5-4e2c-83ed-762806f954a4)
 
-Butyrate model 3:  Hypertuned model, trained and applied to the whole during dataset 
+Butyrate model 3:  Hypertuned model, trained and applied to the whole during dataset, RMSE = 4.78
 
 ### Acetate
 ![image](https://github.com/bowmanjeffs/2024_SIO278_collab/assets/101215846/c689c324-3dc7-4fc7-8f0b-07b9a286c108)
